@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fine Line Tattoo Gallery · Valencia</title>
+<meta name="description" content="Estudio de tatuaje de línea fina en Valencia. Fine line, micro realismo, botánico y realismo. Walk-ins bienvenidos. Cuéntanos tu idea y te respondemos por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f2ec;--paper:#fbf8f4;--ink:#1c1a18;--soft:#5d5650;--muted:#8a827a;--line:#ddd5cb;--accent:#9c7f5c;--accent2:#b5523b;--wa:#1f9d55}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 1.4rem}
+.script{font-family:Allura,cursive;font-weight:400}
+.serif{font-family:"Cormorant Garamond",serif}
+.eyebrow{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);font-weight:500}
+h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(2.1rem,4.6vw,3.3rem);line-height:1.05;margin:.5rem 0 1rem}
+h2 em{font-style:italic;color:var(--accent)}
+section{padding:6rem 0}
+.lead{color:var(--soft);max-width:560px;font-size:1.02rem}
+.btn{display:inline-flex;align-items:center;gap:.55rem;padding:.95rem 1.6rem;border-radius:999px;font-size:.86rem;font-weight:500;letter-spacing:.04em;text-decoration:none;border:1px solid var(--ink);cursor:pointer;transition:.25s;font-family:inherit}
+.btn.dark{background:var(--ink);color:var(--paper)}
+.btn.dark:hover{background:var(--accent);border-color:var(--accent)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.btn.wa:hover{filter:brightness(1.08)}
+.btn svg{width:18px;height:18px}
+
+/* nav */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:.3s}
+header.solid{background:rgba(246,242,236,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{display:flex;flex-direction:column;line-height:.8;text-decoration:none}
+.logo .script{font-size:2.2rem}
+.logo small{font-size:.55rem;letter-spacing:.34em;color:var(--soft);margin-top:.15rem;padding-left:.2rem}
+.links{display:flex;gap:2rem;align-items:center}
+.links a{text-decoration:none;font-size:.82rem;letter-spacing:.06em;color:var(--soft)}
+.links a:hover{color:var(--ink)}
+.right{display:flex;gap:.8rem;align-items:center}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;font-size:.7rem;font-weight:600}
+.lang button{background:none;border:0;color:var(--muted);padding:.35rem .65rem;cursor:pointer;font:inherit}
+.lang button.on{background:var(--ink);color:var(--paper)}
+.nav .btn{padding:.6rem 1.15rem;font-size:.78rem}
+.burger{display:none;background:none;border:0;width:38px;height:38px;cursor:pointer}
+.burger span{display:block;height:1px;background:var(--ink);margin:7px 6px}
+
+/* hero */
+.hero{padding:9rem 0 5rem;min-height:100vh;display:flex;align-items:center}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:4rem;align-items:center}
+.hero h1{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:clamp(3rem,7vw,5.6rem);line-height:.95;letter-spacing:-.01em}
+.hero h1 .script{display:block;font-size:1.25em;color:var(--accent);line-height:.9;margin-top:.15em}
+.hero p{margin:1.6rem 0 2.2rem;color:var(--soft);max-width:470px;font-size:1.05rem}
+.hero .cta{display:flex;gap:.8rem;flex-wrap:wrap}
+.badges{display:flex;gap:1.8rem;margin-top:2.6rem;flex-wrap:wrap}
+.badge{display:flex;flex-direction:column}
+.badge b{font-family:"Cormorant Garamond",serif;font-size:2rem;font-weight:500;line-height:1}
+.badge span{font-size:.74rem;color:var(--muted);letter-spacing:.05em;margin-top:.3rem}
+.stars{color:var(--accent);letter-spacing:.1em;font-size:.8rem}
+.collage{position:relative;height:620px}
+.collage figure{position:absolute;overflow:hidden;border-radius:200px 200px 6px 6px;box-shadow:0 30px 60px -30px rgba(40,30,20,.35)}
+.collage img{width:100%;height:100%;object-fit:cover}
+.collage .c1{width:58%;height:78%;left:0;top:4%}
+.collage .c2{width:44%;height:52%;right:0;top:0;border-radius:6px}
+.collage .c3{width:44%;height:42%;right:4%;bottom:0;border-radius:6px 6px 160px 160px}
+.collage .sig{position:absolute;left:6%;bottom:2%;font-family:Allura,cursive;font-size:2.4rem;color:var(--ink);background:var(--paper);padding:.2rem 1.2rem;border-radius:999px;box-shadow:0 10px 30px -15px rgba(0,0,0,.3)}
+
+/* marquee */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:1.1rem 0;background:var(--paper)}
+.track{display:flex;gap:3rem;white-space:nowrap;animation:mq 32s linear infinite;width:max-content}
+.track span{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.5rem;color:var(--soft)}
+.track i{font-style:normal;color:var(--accent)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* artists */
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:3rem}
+.artists{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}
+.artist{background:var(--paper);border:1px solid var(--line);border-radius:6px;overflow:hidden;transition:.3s;cursor:pointer}
+.artist:hover{transform:translateY(-6px);box-shadow:0 25px 50px -30px rgba(40,30,20,.4)}
+.artist .ph{aspect-ratio:4/5;overflow:hidden}
+.artist .ph img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.artist:hover .ph img{transform:scale(1.05)}
+.artist .tx{padding:1.2rem 1.3rem 1.4rem}
+.artist h3{font-family:"Cormorant Garamond",serif;font-size:1.65rem;font-weight:500;line-height:1.1}
+.artist .role{font-size:.78rem;color:var(--soft);margin:.35rem 0 .8rem;min-height:2.5em}
+.artist .ig{font-size:.75rem;color:var(--accent);text-decoration:none;letter-spacing:.03em}
+.artist .ig:hover{text-decoration:underline}
+.tag{display:inline-block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:.2rem .55rem;border-radius:999px;margin-bottom:.5rem}
+
+/* gallery */
+#trabajos{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.filters{display:flex;gap:.5rem;flex-wrap:wrap}
+.filters button{background:none;border:1px solid var(--line);border-radius:999px;padding:.5rem 1rem;font:inherit;font-size:.8rem;color:var(--soft);cursor:pointer;transition:.2s}
+.filters button.on,.filters button:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.grid{columns:4 230px;column-gap:1rem}
+.grid figure{break-inside:avoid;margin-bottom:1rem;border-radius:4px;overflow:hidden;cursor:zoom-in;position:relative}
+.grid img{width:100%;transition:.5s}
+.grid figure:hover img{transform:scale(1.04)}
+.grid figcaption{position:absolute;left:.6rem;bottom:.6rem;font-size:.68rem;background:rgba(251,248,244,.92);padding:.2rem .6rem;border-radius:999px;opacity:0;transition:.25s}
+.grid figure:hover figcaption{opacity:1}
+.grid figure.hide{display:none}
+.lb{position:fixed;inset:0;background:rgba(20,18,16,.94);z-index:100;display:none;align-items:center;justify-content:center;padding:2rem}
+.lb.on{display:flex}
+.lb img{max-height:88vh;max-width:92vw;border-radius:4px}
+.lb button{position:absolute;background:none;border:0;color:#fff;font-size:2.2rem;cursor:pointer;padding:1rem;font-family:"Cormorant Garamond",serif}
+.lb .x{top:.5rem;right:1rem}.lb .p{left:.5rem}.lb .n{right:.5rem}
+.lb .cap{position:absolute;bottom:1.2rem;color:#ddd;font-size:.8rem;letter-spacing:.05em}
+
+/* walk-in */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.duo img{border-radius:6px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.duo img:nth-child(2){margin-top:3rem}
+.points{list-style:none;margin:1.8rem 0 2rem;display:grid;gap:1rem}
+.points li{display:flex;gap:1rem;align-items:flex-start;color:var(--soft)}
+.points li b{color:var(--ink);font-weight:500;display:block}
+.points .n{font-family:"Cormorant Garamond",serif;font-size:1.5rem;color:var(--accent);line-height:1;min-width:1.6rem}
+
+/* booking form */
+#reserva{background:var(--ink);color:var(--paper)}
+#reserva .eyebrow{color:#c9ad88}
+#reserva h2 em{color:#c9ad88}
+#reserva .lead{color:#b9b1a7}
+.book{display:grid;grid-template-columns:1.25fr .9fr;gap:3rem;align-items:start;margin-top:3rem}
+.form{background:var(--paper);color:var(--ink);border-radius:10px;padding:2.2rem}
+.q{margin-bottom:1.7rem}
+.q>label,.q>.lbl{display:flex;align-items:baseline;gap:.6rem;font-weight:500;font-size:.92rem;margin-bottom:.7rem}
+.q .num{font-family:"Cormorant Garamond",serif;font-size:1.25rem;color:var(--accent);font-weight:600}
+.q .opt{font-size:.7rem;color:var(--muted);font-weight:400}
+.q input[type=text],.q textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:8px;padding:.85rem 1rem;font:inherit;font-size:16px;color:var(--ink);outline:none;transition:.2s}
+.q textarea{min-height:96px;resize:vertical}
+.q input:focus,.q textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(156,127,92,.15)}
+.q.err input,.q.err textarea{border-color:var(--accent2)}
+.q .msg{display:none;color:var(--accent2);font-size:.75rem;margin-top:.35rem}
+.q.err .msg{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.55rem .95rem;font:inherit;font-size:.82rem;color:var(--soft);cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:.4rem;-webkit-tap-highlight-color:transparent}
+.chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chip small{font-size:.7rem;opacity:.7}
+.sizes{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:.45rem}
+.sizes .chip{flex-direction:column;border-radius:10px;padding:.6rem .4rem;gap:.1rem;justify-content:center}
+.sizes .chip .e{font-size:1.25rem;line-height:1.2}
+.sizes .chip b{font-weight:600;font-size:.85rem;color:inherit}
+.send{display:flex;flex-direction:column;gap:.7rem;margin-top:.5rem}
+.send .btn{justify-content:center;width:100%;padding:1.1rem;font-size:.95rem}
+.send p{font-size:.76rem;color:var(--muted);text-align:center}
+.preview{position:sticky;top:96px}
+.phone{background:#e9e1d6;border-radius:22px;padding:1rem;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.phone .top{display:flex;align-items:center;gap:.7rem;padding:.4rem .4rem .9rem;border-bottom:1px solid rgba(0,0,0,.08);margin-bottom:1rem;color:var(--ink)}
+.phone .av{width:38px;height:38px;border-radius:50%;background:#111;overflow:hidden;flex:none}
+.phone .av img{width:100%;height:100%;object-fit:cover}
+.phone .top b{display:block;font-size:.85rem;font-weight:600}
+.phone .top small{font-size:.7rem;color:var(--muted)}
+.bubble{background:#d9fdd3;color:#111;border-radius:10px 10px 2px 10px;padding:.8rem .95rem;font-size:.82rem;line-height:1.5;white-space:pre-wrap;margin-left:12%;box-shadow:0 1px 1px rgba(0,0,0,.08);min-height:120px}
+.bubble .ph{color:#8a9a85;font-style:italic}
+.phone .hint{font-size:.72rem;color:var(--soft);text-align:center;margin-top:.9rem}
+.sizeref{margin-top:1.4rem;color:#b9b1a7;font-size:.8rem}
+.sizeref b{color:var(--paper);font-weight:500}
+
+/* care */
+.care{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:2.5rem}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:1.6rem 1.4rem}
+.card .n{font-family:"Cormorant Garamond",serif;font-size:2.4rem;color:var(--accent);line-height:1}
+.card h3{font-family:"Cormorant Garamond",serif;font-size:1.35rem;font-weight:500;margin:.6rem 0 .4rem}
+.card p{font-size:.86rem;color:var(--soft)}
+
+/* reviews */
+.rev{display:grid;grid-template-columns:auto 1fr auto;gap:3rem;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:2.6rem 3rem}
+.rev .big{font-family:"Cormorant Garamond",serif;font-size:5rem;line-height:.9;font-weight:500}
+.rev .stars{font-size:1.2rem}
+.rev p{color:var(--soft)}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1.2fr;gap:3rem;align-items:stretch}
+.info{display:grid;gap:1.6rem;align-content:start}
+.info div small{display:block;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:.3rem}
+.info div p,.info div a{font-family:"Cormorant Garamond",serif;font-size:1.45rem;text-decoration:none;line-height:1.25}
+.info div a:hover{color:var(--accent)}
+.map{border-radius:10px;overflow:hidden;border:1px solid var(--line);min-height:380px}
+.map iframe{width:100%;height:100%;min-height:380px;border:0;filter:grayscale(.85) contrast(.95)}
+
+footer{border-top:1px solid var(--line);padding:3.5rem 0 2.2rem;text-align:center}
+footer .script{font-size:3.4rem;line-height:1}
+footer p{color:var(--muted);font-size:.8rem;margin-top:.6rem}
+footer .credit a{color:var(--soft)}
+
+.float{position:fixed;right:1.1rem;bottom:1.1rem;z-index:60;width:56px;height:56px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px -10px rgba(0,0,0,.4);text-decoration:none}
+.float svg{width:28px;height:28px;fill:#fff}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .links{display:none}
+  .links.open{display:flex;position:absolute;top:74px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:.5rem 0}
+  .links.open a{padding:1rem 1.4rem;font-size:1rem}
+  .burger{display:block}
+  .nav .btn{display:none}
+  .hero{padding-top:7rem}
+  .hero-grid,.split,.book,.contact{grid-template-columns:1fr;gap:2.6rem}
+  .collage{height:460px}
+  .artists{grid-template-columns:repeat(2,1fr)}
+  .care{grid-template-columns:repeat(2,1fr)}
+  .preview{position:static}
+  .rev{grid-template-columns:1fr;text-align:center;gap:1rem;padding:2rem 1.4rem}
+}
+@media (max-width:560px){
+  section{padding:4.2rem 0}
+  .collage{height:380px}
+  .collage .sig{font-size:1.8rem}
+  .artist .tx{padding:.9rem .9rem 1.1rem}
+  .artist h3{font-size:1.3rem}
+  .artist .role{font-size:.72rem}
+  .grid{columns:2 140px;column-gap:.6rem}
+  .grid figure{margin-bottom:.6rem}
+  .form{padding:1.4rem 1.1rem}
+  .care{grid-template-columns:1fr}
+  .duo img:nth-child(2){margin-top:1.5rem}
+  .sizes{grid-template-columns:repeat(3,1fr)}
+  .badges{gap:1.2rem}
+}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="logo" href="#"><span class="script">Fine Line</span><small>TATTOO GALLERY · VALENCIA</small></a>
+    <nav class="links" id="links">
+      <a href="#artistas" data-i="n1">Artistas</a>
+      <a href="#trabajos" data-i="n2">Trabajos</a>
+      <a href="#walkin" data-i="n3">Walk-ins</a>
+      <a href="#cuidados" data-i="n4">Cuidados</a>
+      <a href="#contacto" data-i="n5">Contacto</a>
+    </nav>
+    <div class="right">
+      <div class="lang"><button class="on" data-lang="es">ES</button><button data-lang="en">EN</button></div>
+      <a class="btn dark" href="#reserva" data-i="navcta">Reservar</a>
+      <button class="burger" aria-label="Menú" onclick="document.getElementById('links').classList.toggle('open')"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <div class="eyebrow" data-i="h0">Estudio de tatuaje · Valencia</div>
+      <h1><span data-i="h1">Línea fina</span><span class="script" data-i="h2">y mucho más</span></h1>
+      <p data-i="h3">Tatuajes delicados, botánicos, micro realismo y realismo en Camins al Grau. Cuéntanos tu idea en un minuto y te respondemos por WhatsApp.</p>
+      <div class="cta">
+        <a class="btn dark" href="#reserva" data-i="h4">Cuéntanos tu idea</a>
+        <a class="btn ghost" href="#trabajos" data-i="h5">Ver trabajos</a>
+      </div>
+      <div class="badges">
+        <div class="badge"><b>5,0</b><span class="stars">★★★★★</span><span data-i="b1">635 reseñas en Google</span></div>
+        <div class="badge"><b>4</b><span data-i="b2">artistas residentes</span></div>
+        <div class="badge"><b>Walk-ins</b><span data-i="b3">siempre bienvenidos</span></div>
+      </div>
+    </div>
+    <div class="collage reveal">
+      <figure class="c1"><img src="img/art/maira-04.jpg" alt="Tatuaje fine line de pájaro con flores de cerezo" fetchpriority="high"></figure>
+      <figure class="c2"><img src="img/art/studio-02.jpg" alt="Retrato de gato en micro realismo"></figure>
+      <figure class="c3"><img src="img/art/tania-02.jpg" alt="Tatuaje fine line de flor con lettering"></figure>
+      <div class="sig">walk-ins welcome</div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee"><div class="track" id="track"></div></div>
+
+<section id="artistas">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <div class="eyebrow" data-i="a0">El equipo</div>
+        <h2 data-i="a1">Cuatro manos, <em>cuatro estilos</em></h2>
+      </div>
+      <p class="lead" data-i="a2">Cada artista tiene su firma. Elige con quién quieres tatuarte o déjate aconsejar: te asignamos a quien mejor encaje con tu idea.</p>
+    </div>
+    <div class="artists">
+      <article class="artist reveal" data-go="tania">
+        <div class="ph"><img src="img/art/tania-06.jpg" alt="Trabajo de Tania" loading="lazy"></div>
+        <div class="tx"><span class="tag" data-i="t0">Fundadora</span><h3>Tania</h3><p class="role" data-i="r1">Fine line delicado, lettering y piezas minimalistas</p><a class="ig" href="https://www.instagram.com/taniabodyart/" target="_blank" rel="noopener">@taniabodyart</a></div>
+      </article>
+      <article class="artist reveal" data-go="maira">
+        <div class="ph"><img src="img/art/maira-01.jpg" alt="Trabajo de Maíra Basso" loading="lazy"></div>
+        <div class="tx"><h3>Maíra Basso</h3><p class="role" data-i="r2">Botánica, mini realismo y fine line</p><a class="ig" href="https://www.instagram.com/mairabasso_tattoo/" target="_blank" rel="noopener">@mairabasso_tattoo</a></div>
+      </article>
+      <article class="artist reveal" data-go="juanrueda">
+        <div class="ph"><img src="img/art/juanrueda-02.jpg" alt="Trabajo de Juan Rueda" loading="lazy"></div>
+        <div class="tx"><h3>Juan Rueda</h3><p class="role" data-i="r3">Fine line, minimal y tinta roja</p><a class="ig" href="https://www.instagram.com/juanruedatattoo/" target="_blank" rel="noopener">@juanruedatattoo</a></div>
+      </article>
+      <article class="artist reveal" data-go="juanopla">
+        <div class="ph"><img src="img/art/juanopla-03.jpg" alt="Trabajo de Juanopla" loading="lazy"></div>
+        <div class="tx"><h3>Juanopla</h3><p class="role" data-i="r4">Realismo black &amp; grey y piezas grandes</p><a class="ig" href="https://www.instagram.com/juanoplatattoo/" target="_blank" rel="noopener">@juanoplatattoo</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="trabajos">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <div class="eyebrow" data-i="g0">Portfolio</div>
+        <h2 data-i="g1">Trabajos <em>recientes</em></h2>
+      </div>
+      <div class="filters" id="filters">
+        <button class="on" data-f="all" data-i="f0">Todos</button>
+        <button data-f="tania">Tania</button>
+        <button data-f="maira">Maíra</button>
+        <button data-f="juanrueda">Juan Rueda</button>
+        <button data-f="juanopla">Juanopla</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="walkin">
+  <div class="wrap split">
+    <div class="duo reveal">
+      <img src="img/art/flash-fallas.jpg" alt="Flash de Fallas" loading="lazy">
+      <img src="img/art/studio-05.jpg" alt="Flash souvenir de Valencia" loading="lazy">
+    </div>
+    <div class="reveal">
+      <div class="eyebrow" data-i="w0">Walk-ins &amp; flash</div>
+      <h2 data-i="w1">¿Pasabas por aquí? <em>Entra.</em></h2>
+      <p class="lead" data-i="w2">Si te apetece un tatuaje pequeño hoy mismo, pásate por el estudio. Tenemos diseños flash disponibles y, si hay hueco, te tatuamos en el momento.</p>
+      <ul class="points">
+        <li><span class="n">01</span><div><b data-i="p1">Flash disponibles</b><span data-i="p1b">Diseños únicos de Valencia, Fallas y temporada. Cuando se tatúa, no se repite.</span></div></li>
+        <li><span class="n">02</span><div><b data-i="p2">Diseño a medida</b><span data-i="p2b">Para piezas personalizadas, cuéntanos tu idea y la dibujamos contigo.</span></div></li>
+        <li><span class="n">03</span><div><b data-i="p3">Tarjetas regalo</b><span data-i="p3b">Regala un tatuaje: tenemos tarjetas regalo en el estudio.</span></div></li>
+      </ul>
+      <a class="btn dark" href="#reserva" data-i="w3">Pedir cita</a>
+    </div>
+  </div>
+</section>
+
+<section id="reserva">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow" data-i="r0">Reserva</div>
+      <h2 data-i="rq1">Cuéntanos tu idea <em>en un minuto</em></h2>
+      <p class="lead" data-i="rq2">Rellena lo que sepas, pulsa el botón y se abrirá WhatsApp con tu mensaje ya escrito. Solo te quedará adjuntar las fotos de referencia y enviarlo.</p>
+    </div>
+    <div class="book">
+      <form class="form reveal" id="form" novalidate>
+        <div class="q" id="q-name">
+          <label for="f-name"><span class="num">1</span><span data-i="l1">¿Cómo te llamas?</span></label>
+          <input type="text" id="f-name" autocomplete="given-name" data-ph="ph1" placeholder="Tu nombre">
+          <div class="msg" data-i="e1">Dinos tu nombre para poder responderte.</div>
+        </div>
+        <div class="q" id="q-idea">
+          <label for="f-idea"><span class="num">2</span><span data-i="l2">¿Qué te quieres tatuar?</span></label>
+          <textarea id="f-idea" data-ph="ph2" placeholder="Ej.: una rama de olivo con el nombre de mi abuela, línea fina…"></textarea>
+          <div class="msg" data-i="e2">Cuéntanos aunque sea en dos palabras.</div>
+        </div>
+        <div class="q">
+          <div class="lbl"><span class="num">3</span><span data-i="l3">Tamaño aproximado</span></div>
+          <div class="sizes chips" data-name="size">
+            <button type="button" class="chip" data-v="3 cm" data-r="moneda"><span class="e">🪙</span><b>3 cm</b><small data-i="s1">Moneda</small></button>
+            <button type="button" class="chip" data-v="5 cm" data-r="dedo meñique"><span class="e">🖐️</span><b>5 cm</b><small data-i="s2">Meñique</small></button>
+            <button type="button" class="chip" data-v="7 cm" data-r="tarjeta"><span class="e">💳</span><b>7 cm</b><small data-i="s3">Tarjeta</small></button>
+            <button type="button" class="chip" data-v="10 cm" data-r="billete de 5 €"><span class="e">💶</span><b>10 cm</b><small data-i="s4">Billete 5 €</small></button>
+            <button type="button" class="chip" data-v="15 cm" data-r="bolígrafo"><span class="e">🖊️</span><b>15 cm</b><small data-i="s5">Bolígrafo</small></button>
+            <button type="button" class="chip" data-v="20 cm" data-r="ancho de hoja"><span class="e">📓</span><b>20 cm</b><small data-i="s6">Ancho hoja</small></button>
+            <button type="button" class="chip" data-v="25 cm" data-r="planta del pie"><span class="e">👣</span><b>25 cm</b><small data-i="s7">Planta pie</small></button>
+            <button type="button" class="chip" data-v="30 cm" data-r="folio entero"><span class="e">📘</span><b>30 cm</b><small data-i="s8">Folio</small></button>
+            <button type="button" class="chip" data-v="40 cm" data-r="muslo"><span class="e">🦵</span><b>40 cm</b><small data-i="s9">Muslo</small></button>
+            <button type="button" class="chip" data-v="50+ cm" data-r="espalda completa"><span class="e">🦍</span><b>50+ cm</b><small data-i="s10">Espalda</small></button>
+            <button type="button" class="chip" data-v="?" data-r=""><span class="e">🤷</span><b data-i="s11">No lo sé</b><small data-i="s11b">Aconsejadme</small></button>
+          </div>
+        </div>
+        <div class="q">
+          <div class="lbl"><span class="num">4</span><span data-i="l4">Zona del cuerpo</span></div>
+          <div class="chips" data-name="zone">
+            <button type="button" class="chip" data-i="z1">Antebrazo</button>
+            <button type="button" class="chip" data-i="z2">Brazo</button>
+            <button type="button" class="chip" data-i="z3">Muñeca</button>
+            <button type="button" class="chip" data-i="z4">Mano / dedos</button>
+            <button type="button" class="chip" data-i="z5">Hombro</button>
+            <button type="button" class="chip" data-i="z6">Clavícula</button>
+            <button type="button" class="chip" data-i="z7">Espalda</button>
+            <button type="button" class="chip" data-i="z8">Costillas</button>
+            <button type="button" class="chip" data-i="z9">Pierna</button>
+            <button type="button" class="chip" data-i="z10">Tobillo / pie</button>
+            <button type="button" class="chip" data-i="z11">Nuca / cuello</button>
+            <button type="button" class="chip" data-i="z12">Otra</button>
+          </div>
+        </div>
+        <div class="q">
+          <div class="lbl"><span class="num">5</span><span data-i="l5">¿Con quién?</span><span class="opt" data-i="opt">opcional</span></div>
+          <div class="chips" data-name="artist">
+            <button type="button" class="chip" data-i="aa0">Me da igual</button>
+            <button type="button" class="chip">Tania</button>
+            <button type="button" class="chip">Maíra</button>
+            <button type="button" class="chip">Juan Rueda</button>
+            <button type="button" class="chip">Juanopla</button>
+          </div>
+        </div>
+        <div class="q">
+          <div class="lbl"><span class="num">6</span><span data-i="l6">¿Para cuándo?</span><span class="opt" data-i="opt2">opcional</span></div>
+          <div class="chips" data-name="when">
+            <button type="button" class="chip" data-i="w_1">Lo antes posible</button>
+            <button type="button" class="chip" data-i="w_2">Este mes</button>
+            <button type="button" class="chip" data-i="w_3">Sin prisa</button>
+          </div>
+        </div>
+        <div class="send">
+          <button type="submit" class="btn wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span data-i="sb">Enviar por WhatsApp</span></button>
+          <p data-i="sbn">📸 Después adjunta en el chat tus fotos de referencia.</p>
+        </div>
+      </form>
+      <aside class="preview reveal">
+        <div class="phone">
+          <div class="top"><div class="av"><img src="img/art/logo.jpg" alt=""></div><div><b>Fine Line Tattoo</b><small>+34 611 94 62 37</small></div></div>
+          <div class="bubble" id="bubble"></div>
+          <div class="hint" data-i="hint">Así llegará tu mensaje</div>
+        </div>
+        <p class="sizeref" data-i="ref"><b>¿Dudas con el tamaño?</b> Elige el objeto que más se parezca. Si no lo tienes claro, marca «No lo sé» y te aconsejamos.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="cuidados">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow" data-i="c0">Healing</div>
+      <h2 data-i="c1">Cuidados <em>después del tatuaje</em></h2>
+      <p class="lead" data-i="c2">La línea fina necesita mimo para que cure limpia y nítida. Estos son los básicos; en el estudio te lo explicamos todo.</p>
+    </div>
+    <div class="care">
+      <div class="card reveal"><div class="n">01</div><h3 data-i="k1">Lava suave</h3><p data-i="k1b">Agua tibia y jabón neutro, dos o tres veces al día. Seca a toquecitos, sin frotar.</p></div>
+      <div class="card reveal"><div class="n">02</div><h3 data-i="k2">Hidrata poco</h3><p data-i="k2b">Una capa fina de crema cicatrizante. Que la piel respire, sin empapar.</p></div>
+      <div class="card reveal"><div class="n">03</div><h3 data-i="k3">Nada de sol ni agua</h3><p data-i="k3b">Evita playa, piscina y sol directo las primeras semanas.</p></div>
+      <div class="card reveal"><div class="n">04</div><h3 data-i="k4">No rasques</h3><p data-i="k4b">Picará al pelar. Déjalo curar solo; si tienes dudas, escríbenos.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="rev reveal">
+      <div><div class="big">5,0</div><div class="stars">★★★★★</div></div>
+      <div><h2 style="font-size:clamp(1.7rem,3vw,2.3rem);margin:0 0 .4rem" data-i="v1">635 reseñas en Google</h2><p data-i="v2">Gracias a cada persona que ha confiado su piel en nosotros. Lee lo que dicen y deja la tuya.</p></div>
+      <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Fine+Line+Tattoo+Gallery+Calle+Profesor+Higinio+Noja+4+Valencia" target="_blank" rel="noopener" data-i="v3">Ver reseñas</a>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" style="padding-top:0">
+  <div class="wrap contact">
+    <div class="info reveal">
+      <div><div class="eyebrow" data-i="o0">Visítanos</div><h2 style="margin-bottom:0" data-i="o1">Te esperamos <em>en Valencia</em></h2></div>
+      <div><small data-i="o2">Dirección</small><a href="https://www.google.com/maps/search/?api=1&query=Calle+Profesor+Higinio+Noja+4+46023+Valencia" target="_blank" rel="noopener">C/ Profesor Higinio Noja, 4<br>46023 Valencia</a></div>
+      <div><small>WhatsApp</small><a href="https://wa.me/34611946237" target="_blank" rel="noopener">611 94 62 37</a></div>
+      <div><small>Instagram</small><a href="https://www.instagram.com/finelinetattoogallery_/" target="_blank" rel="noopener">@finelinetattoogallery_</a></div>
+      <div><a class="btn dark" href="#reserva" style="font-family:Inter;font-size:.86rem" data-i="o3">Cuéntanos tu idea</a></div>
+    </div>
+    <div class="map reveal">
+      <iframe src="https://maps.google.com/maps?q=Calle%20Profesor%20Higinio%20Noja%204%2C%2046023%20Valencia&z=16&output=embed" loading="lazy" title="Mapa"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="script">Fine Line</div>
+    <p>Tattoo Gallery Valencia · C/ Profesor Higinio Noja, 4 · 46023 Valencia</p>
+    <p class="credit">© 2026 Fine Line Tattoo Gallery · <span data-i="credit">Web de muestra diseñada por</span> <a href="https://wovnex.dev" target="_blank" rel="noopener">Wovnex</a></p>
+  </div>
+</footer>
+
+<a class="float" href="#reserva" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a>
+
+<div class="lb" id="lb"><button class="x" aria-label="Cerrar">×</button><button class="p" aria-label="Anterior">‹</button><img alt=""><button class="n" aria-label="Siguiente">›</button><div class="cap"></div></div>
+
+<script>
+const PHONE='34611946237';
+const NAMES={tania:'Tania',maira:'Maíra Basso',juanrueda:'Juan Rueda',juanopla:'Juanopla',studio:'Fine Line'};
+const ORDER=['maira','tania','juanrueda','juanopla'];
+// gallery
+const grid=document.getElementById('grid'); const items=[];
+for(let i=1;i<=8;i++){ ORDER.forEach(a=>items.push({a,src:`img/art/${a}-${String(i).padStart(2,'0')}.jpg`})); }
+[2,3,4].forEach(i=>items.splice(i*6,0,{a:'studio',src:`img/art/studio-0${i}.jpg`}));
+items.forEach((it,k)=>{ const f=document.createElement('figure'); f.dataset.a=it.a; f.innerHTML=`<img src="${it.src}" alt="Tatuaje de ${NAMES[it.a]}" loading="lazy"><figcaption>${NAMES[it.a]}</figcaption>`; f.onclick=()=>openLb(k); grid.appendChild(f); });
+let cur='all';
+function filt(f){ cur=f; document.querySelectorAll('#filters button').forEach(b=>b.classList.toggle('on',b.dataset.f===f)); grid.querySelectorAll('figure').forEach(fg=>fg.classList.toggle('hide',f!=='all'&&fg.dataset.a!==f)); }
+document.querySelectorAll('#filters button').forEach(b=>b.onclick=()=>filt(b.dataset.f));
+document.querySelectorAll('.artist').forEach(c=>c.addEventListener('click',e=>{ if(e.target.closest('a')) return; filt(c.dataset.go); document.getElementById('trabajos').scrollIntoView(); }));
+// lightbox
+const lb=document.getElementById('lb'), lbi=lb.querySelector('img'), lbc=lb.querySelector('.cap'); let idx=0;
+const vis=()=>items.map((it,k)=>k).filter(k=>cur==='all'||items[k].a===cur);
+function openLb(k){ idx=k; lbi.src=items[k].src; lbc.textContent=NAMES[items[k].a]; lb.classList.add('on'); }
+function step(d){ const v=vis(); let p=v.indexOf(idx)+d; p=(p+v.length)%v.length; openLb(v[p]); }
+lb.querySelector('.x').onclick=()=>lb.classList.remove('on');
+lb.querySelector('.p').onclick=e=>{e.stopPropagation();step(-1)}; lb.querySelector('.n').onclick=e=>{e.stopPropagation();step(1)};
+lb.onclick=e=>{ if(e.target===lb) lb.classList.remove('on'); };
+document.addEventListener('keydown',e=>{ if(!lb.classList.contains('on')) return; if(e.key==='Escape') lb.classList.remove('on'); if(e.key==='ArrowRight') step(1); if(e.key==='ArrowLeft') step(-1); });
+// marquee
+const words={es:['Fine line','Micro realismo','Botánico','Realismo','Lettering','Tinta roja','Walk-ins','Flash'],en:['Fine line','Micro realism','Botanical','Realism','Lettering','Red ink','Walk-ins','Flash']};
+function mq(l){ const s=words[l].map(w=>`<span>${w}</span><i>✦</i>`).join(''); document.getElementById('track').innerHTML=s+s; }
+// header
+const hd=document.getElementById('top'); addEventListener('scroll',()=>hd.classList.toggle('solid',scrollY>30)); hd.classList.toggle('solid',scrollY>30);
+document.querySelectorAll('#links a').forEach(a=>a.onclick=()=>document.getElementById('links').classList.remove('open'));
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// ---------- booking form -> WhatsApp ----------
+let LANG='es';
+const sel={size:null,zone:null,artist:null,when:null};
+document.querySelectorAll('.chips').forEach(group=>{
+  group.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>{
+    const on=ch.classList.contains('on');
+    group.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+    if(!on) ch.classList.add('on');
+    sel[group.dataset.name]=on?null:ch; build();
+  }));
+});
+const fName=document.getElementById('f-name'), fIdea=document.getElementById('f-idea'), bubble=document.getElementById('bubble');
+[fName,fIdea].forEach(el=>el.addEventListener('input',()=>{ el.closest('.q').classList.remove('err'); build(); }));
+const T={
+  es:{hi:'¡Hola! Me gustaría hacerme un tatuaje ✨',name:'👤 Nombre',idea:'📝 Idea',size:'📏 Tamaño',zone:'📍 Zona',artist:'🎨 Artista',when:'📅 Cuándo',approx:'aprox.',unsure:'no lo sé, me dejo aconsejar',photos:'📸 Ahora os adjunto las imágenes de referencia.',empty:'Rellena el formulario y aquí verás tu mensaje…'},
+  en:{hi:"Hi! I'd like to get a tattoo ✨",name:'👤 Name',idea:'📝 Idea',size:'📏 Size',zone:'📍 Placement',artist:'🎨 Artist',when:'📅 When',approx:'approx.',unsure:"not sure, I'd like advice",photos:'📸 I\'ll attach my reference images now.',empty:'Fill in the form and your message will appear here…'}
+};
+function txt(el){ return el? el.textContent.trim():''; }
+function message(){
+  const t=T[LANG], L=[t.hi,''];
+  const n=fName.value.trim(), i=fIdea.value.trim();
+  if(n) L.push(`${t.name}: ${n}`);
+  if(i) L.push(`${t.idea}: ${i}`);
+  if(sel.size){ const v=sel.size.dataset.v; L.push(`${t.size}: ${v==='?'?t.unsure:`${t.approx} ${v} (${txt(sel.size.querySelector('small'))})`}`); }
+  if(sel.zone) L.push(`${t.zone}: ${txt(sel.zone)}`);
+  if(sel.artist) L.push(`${t.artist}: ${txt(sel.artist)}`);
+  if(sel.when) L.push(`${t.when}: ${txt(sel.when)}`);
+  L.push('',t.photos);
+  return L.join('\n');
+}
+function build(){
+  const any=fName.value.trim()||fIdea.value.trim()||Object.values(sel).some(Boolean);
+  if(!any){ bubble.innerHTML=`<span class="ph">${T[LANG].empty}</span>`; return; }
+  bubble.textContent=message();
+}
+document.getElementById('form').addEventListener('submit',e=>{
+  e.preventDefault(); let bad=null;
+  [['q-name',fName],['q-idea',fIdea]].forEach(([q,el])=>{ if(!el.value.trim()){ document.getElementById(q).classList.add('err'); bad=bad||el; } });
+  if(bad){ bad.focus(); bad.scrollIntoView({block:'center'}); return; }
+  window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(message())}`,'_blank','noopener');
+});
+
+// ---------- i18n ----------
+const EN={n1:'Artists',n2:'Work',n3:'Walk-ins',n4:'Aftercare',n5:'Contact',navcta:'Book',
+h0:'Tattoo studio · Valencia',h1:'Fine line',h2:'and much more',h3:'Delicate, botanical, micro realism and realism tattoos in Camins al Grau. Tell us your idea in one minute and we\'ll reply on WhatsApp.',h4:'Tell us your idea',h5:'See our work',
+b1:'635 Google reviews',b2:'resident artists',b3:'always welcome',
+a0:'The team',a1:'Four hands, <em>four styles</em>',a2:'Every artist has their own signature. Choose who you want to get tattooed by, or let us advise you: we\'ll match you with whoever best fits your idea.',
+t0:'Founder',r1:'Delicate fine line, lettering and minimal pieces',r2:'Botanical, micro realism and fine line',r3:'Fine line, minimal and red ink',r4:'Black &amp; grey realism and large pieces',
+g0:'Portfolio',g1:'Recent <em>work</em>',f0:'All',
+w0:'Walk-ins &amp; flash',w1:'Passing by? <em>Come in.</em>',w2:'If you fancy a small tattoo today, drop by the studio. We have flash designs available and, if there\'s a slot, we\'ll tattoo you on the spot.',
+p1:'Flash available',p1b:'One-off Valencia, Fallas and seasonal designs. Once tattooed, never repeated.',p2:'Custom design',p2b:'For custom pieces, tell us your idea and we\'ll draw it with you.',p3:'Gift cards',p3b:'Give a tattoo: gift cards available at the studio.',w3:'Book an appointment',
+r0:'Booking',rq1:'Tell us your idea <em>in one minute</em>',rq2:'Fill in what you know, tap the button and WhatsApp will open with your message already written. Just attach your reference photos and send it.',
+l1:'What\'s your name?',e1:'Tell us your name so we can reply.',l2:'What would you like to get?',e2:'Tell us, even in two words.',l3:'Approximate size',l4:'Body placement',l5:'Who with?',l6:'When?',opt:'optional',opt2:'optional',
+s1:'Coin',s2:'Pinky',s3:'Card',s4:'€5 note',s5:'Pen',s6:'Page width',s7:'Foot sole',s8:'A4 sheet',s9:'Thigh',s10:'Back',s11:'Not sure',s11b:'Advise me',
+z1:'Forearm',z2:'Arm',z3:'Wrist',z4:'Hand / fingers',z5:'Shoulder',z6:'Collarbone',z7:'Back',z8:'Ribs',z9:'Leg',z10:'Ankle / foot',z11:'Neck / nape',z12:'Other',
+aa0:'Anyone',w_1:'As soon as possible',w_2:'This month',w_3:'No rush',
+sb:'Send via WhatsApp',sbn:'📸 Then attach your reference photos in the chat.',hint:'This is how your message will look',ref:'<b>Not sure about the size?</b> Pick the object that looks closest. If unsure, choose “Not sure” and we\'ll advise you.',
+c0:'Healing',c1:'Tattoo <em>aftercare</em>',c2:'Fine line needs care to heal clean and crisp. These are the basics; we\'ll explain everything at the studio.',
+k1:'Wash gently',k1b:'Lukewarm water and mild soap, two or three times a day. Pat dry, don\'t rub.',k2:'Moisturise lightly',k2b:'A thin layer of healing cream. Let the skin breathe.',k3:'No sun or water',k3b:'Avoid beach, pool and direct sun for the first weeks.',k4:'Don\'t scratch',k4b:'It will itch while peeling. Let it heal on its own; message us if in doubt.',
+v1:'635 Google reviews',v2:'Thanks to everyone who has trusted us with their skin. Read what they say and leave yours.',v3:'See reviews',
+o0:'Visit us',o1:'See you <em>in Valencia</em>',o2:'Address',o3:'Tell us your idea',credit:'Sample website designed by'};
+const ES={}; document.querySelectorAll('[data-i]').forEach(e=>ES[e.dataset.i]=e.innerHTML);
+const PH={es:{ph1:'Tu nombre',ph2:'Ej.: una rama de olivo con el nombre de mi abuela, línea fina…'},en:{ph1:'Your name',ph2:'E.g. an olive branch with my grandma\'s name, fine line…'}};
+function setLang(l){ LANG=l; document.documentElement.lang=l;
+  document.querySelectorAll('[data-i]').forEach(e=>{ const v=l==='en'?EN[e.dataset.i]:ES[e.dataset.i]; if(v!==undefined) e.innerHTML=v; });
+  document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=PH[l][e.dataset.ph]);
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
+  mq(l); build(); }
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+mq('es'); build();
+</script>
+</body>
+</html>

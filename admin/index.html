@@ -167,14 +167,13 @@ const GRUPOS=[
  ['Reseñas',{v1:'Título',v2:'Texto',v3:'Botón'}],
  ['Contacto',{o0:'Texto pequeño',o1:'Título',o2:'«Dirección»',o3:'Botón'}],
  ['Formulario de reserva',{r0:'Texto pequeño',rq1:'Título',rq2:'Texto',l1:'Pregunta 1',e1:'Aviso si falta el nombre',l2:'Pregunta 2',e2:'Aviso si falta la idea',l3:'Pregunta 3',l4:'Pregunta 4',l5:'Pregunta 5',l6:'Pregunta 6',opt:'«opcional» (5)',opt2:'«opcional» (6)',aa0:'Opción «Me da igual»',w_1:'Cuándo: opción 1',w_2:'Cuándo: opción 2',w_3:'Cuándo: opción 3',sb:'Botón de enviar',sbn:'Nota debajo del botón',hint:'Texto del móvil de ejemplo',ref:'Ayuda del tamaño'}],
- ['Tamaños y zonas del formulario',{s1:'3 cm',s2:'5 cm',s3:'7 cm',s4:'10 cm',s5:'15 cm',s6:'20 cm',s7:'25 cm',s8:'30 cm',s9:'40 cm',s10:'50+ cm',s11:'«No lo sé»',s11b:'Debajo de «No lo sé»',z1:'Zona 1',z2:'Zona 2',z3:'Zona 3',z4:'Zona 4',z5:'Zona 5',z6:'Zona 6',z7:'Zona 7',z8:'Zona 8',z9:'Zona 9',z10:'Zona 10',z11:'Zona 11',z12:'Zona 12'}],
- ['Pie de página',{credit:'Crédito'}]];
+ ['Tamaños y zonas del formulario',{s1:'3 cm',s2:'5 cm',s3:'7 cm',s4:'10 cm',s5:'15 cm',s6:'20 cm',s7:'25 cm',s8:'30 cm',s9:'40 cm',s10:'50+ cm',s11:'«No lo sé»',s11b:'Debajo de «No lo sé»',z1:'Zona 1',z2:'Zona 2',z3:'Zona 3',z4:'Zona 4',z5:'Zona 5',z6:'Zona 6',z7:'Zona 7',z8:'Zona 8',z9:'Zona 9',z10:'Zona 10',z11:'Zona 11',z12:'Zona 12'}]];
 function pintarTextos(){
   D.textos=D.textos||{}; const usados=new Set();
   const campo=(k,l)=>{ usados.add(k); const v=D.textos[k]||{es:'',en:''}; const filas=Math.max(1,Math.ceil(Math.max((v.es||'').length,(v.en||'').length)/55));
     return `<div style="margin-top:.8rem"><label style="margin:0 0 .2rem">${esc(l)}</label><div class="tx2"><div><small>Español</small><textarea rows="${filas}" data-tk="${k}" data-tl="es">${esc(v.es)}</textarea></div><div><small>Inglés</small><textarea rows="${filas}" data-tk="${k}" data-tl="en">${esc(v.en)}</textarea></div></div></div>`; };
   let h=GRUPOS.map(([t,ks],i)=>`<details class="card"${i===1?' open':''}><summary>${esc(t)}</summary>${Object.entries(ks).filter(([k])=>D.textos[k]).map(([k,l])=>campo(k,l)).join('')}</details>`).join('');
-  const resto=Object.keys(D.textos).filter(k=>!usados.has(k));
+  const resto=Object.keys(D.textos).filter(k=>!usados.has(k)&&k!=='credit');
   if(resto.length) h+=`<details class="card"><summary>Otros textos</summary>${resto.map(k=>campo(k,'Texto')).join('')}</details>`;
   $('textos').innerHTML=h;
   document.querySelectorAll('[data-tk]').forEach(t=>t.oninput=()=>{ const o=D.textos[t.dataset.tk]=D.textos[t.dataset.tk]||{es:'',en:''}; o[t.dataset.tl]=t.value; cambio(); });

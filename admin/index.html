@@ -25,6 +25,8 @@ input:focus{outline:2px solid var(--accent);border-color:transparent}
 .btn.light{background:#fff;color:var(--ink);border:1px solid var(--line)}
 .btn.small{padding:.45rem .7rem;font-size:.85rem}
 .btn.danger{color:var(--err)}
+.pw{position:relative}.pw input{padding-right:4.2rem}
+.pw button{position:absolute;right:.4rem;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--accent);font-weight:600;font-size:.85rem;cursor:pointer;padding:.3rem .5rem}
 .msg{margin-top:.9rem;font-size:.88rem;color:var(--err);min-height:1.2em}
 .top{position:sticky;top:0;z-index:5;background:rgba(244,241,236,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top .in{max-width:900px;margin:0 auto;padding:.8rem 1rem;display:flex;gap:.7rem;align-items:center}
@@ -61,7 +63,7 @@ h1{font-size:1.25rem;margin:.4rem 0 .2rem}
     <div class="logo">Fine Line</div>
     <p>Panel para editar la web. Entra con tu usuario y contraseña.</p>
     <label for="u">Usuario</label><input id="u" autocomplete="username" required>
-    <label for="p">Contraseña</label><input id="p" type="password" autocomplete="current-password" required>
+    <label for="p">Contraseña</label><div class="pw"><input id="p" type="password" autocomplete="current-password" required><button type="button" id="bVer" aria-label="Mostrar contraseña">Ver</button></div>
     <button class="btn full" id="bLogin">Entrar</button>
     <div class="msg" id="mLogin"></div>
   </form>
@@ -86,6 +88,7 @@ const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 function estado(t,c=''){ $('estado').textContent=t; $('estado').className='estado '+c; }
 function cambio(){ sucio=true; estado('Tienes cambios sin guardar'); }
 
+$('bVer').onclick=()=>{ const v=$('p').type==='password'; $('p').type=v?'text':'password'; $('bVer').textContent=v?'Ocultar':'Ver'; $('bVer').setAttribute('aria-label',v?'Ocultar contraseña':'Mostrar contraseña'); $('p').focus(); };
 // ---- sesión ----
 (async()=>{ const s=await api('sesion').catch(()=>({ok:false})); if(s.ok) abrir(); else { $('vLogin').classList.remove('hide'); $('u').focus(); } })();
 $('fLogin').onsubmit=async e=>{ e.preventDefault(); $('mLogin').textContent=''; $('bLogin').disabled=true;

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Panel · Fine Line Tattoo</title>
+<link rel="icon" href="/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1c1a18;--soft:#6b635b;--bg:#f4f1ec;--card:#fff;--line:#e4ddd3;--ok:#1f8f4e;--err:#c62828;--accent:#9c7f5c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+button,input{font:inherit}
+.hide{display:none!important}
+.login{min-height:100vh;display:grid;place-items:center;padding:1rem}
+.login form{background:var(--card);padding:2.2rem;border-radius:18px;width:100%;max-width:360px;box-shadow:0 20px 50px -30px rgba(0,0,0,.35)}
+.logo{font-family:"Cormorant Garamond",serif;font-size:2rem;line-height:1}
+.login p{color:var(--soft);font-size:.9rem;margin:.5rem 0 1.2rem}
+label{display:block;font-size:.78rem;font-weight:600;color:var(--soft);margin:.9rem 0 .35rem}
+input{width:100%;border:1px solid var(--line);border-radius:10px;padding:.7rem .8rem;background:#fff}
+input:focus{outline:2px solid var(--accent);border-color:transparent}
+.btn{border:0;border-radius:10px;padding:.75rem 1.1rem;font-weight:600;cursor:pointer;background:var(--ink);color:#fff}
+.btn.full{width:100%;margin-top:1.4rem}
+.btn.light{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.small{padding:.45rem .7rem;font-size:.85rem}
+.btn.danger{color:var(--err)}
+.msg{margin-top:.9rem;font-size:.88rem;color:var(--err);min-height:1.2em}
+.top{position:sticky;top:0;z-index:5;background:rgba(244,241,236,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{max-width:900px;margin:0 auto;padding:.8rem 1rem;display:flex;gap:.7rem;align-items:center}
+.top .logo{font-size:1.5rem;flex:1}
+.top a{color:var(--accent);text-decoration:none;font-size:.9rem}
+main{max-width:900px;margin:0 auto;padding:1.2rem 1rem 6rem}
+h1{font-size:1.25rem;margin:.4rem 0 .2rem}
+.hint{color:var(--soft);font-size:.88rem;margin-bottom:1rem}
+.art{background:var(--card);border-radius:16px;margin-bottom:1rem;overflow:hidden}
+.art .head{display:flex;align-items:center;gap:.8rem;padding:.8rem 1rem;cursor:pointer}
+.art .head img{width:52px;height:52px;border-radius:10px;object-fit:cover;background:#eee}
+.art .head .t{flex:1}.art .head b{display:block}.art .head small{color:var(--soft)}
+.art .body{padding:0 1rem 1.2rem;border-top:1px solid var(--line)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
+.sec{font-weight:600;margin:1.3rem 0 .2rem}
+.fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:.6rem;margin-top:.6rem}
+.foto{position:relative;border-radius:12px;overflow:hidden;background:#eee;aspect-ratio:1}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.foto .tag{position:absolute;top:.35rem;left:.35rem;background:#fff;border-radius:6px;font-size:.68rem;padding:.1rem .4rem;font-weight:600}
+.foto .ctrls{position:absolute;left:.3rem;right:.3rem;bottom:.3rem;display:flex;gap:.25rem;justify-content:space-between}
+.foto button{background:rgba(0,0,0,.66);color:#fff;border:0;border-radius:7px;padding:.28rem .45rem;cursor:pointer;font-size:.75rem}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+.upload{display:inline-block}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:6}
+.bar .in{max-width:900px;margin:0 auto;padding:.8rem 1rem;display:flex;align-items:center;gap:1rem}
+.estado{flex:1;font-size:.9rem;color:var(--soft)}.estado.ok{color:var(--ok)}.estado.err{color:var(--err)}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="login" id="vLogin">
+  <form id="fLogin">
+    <div class="logo">Fine Line</div>
+    <p>Panel para editar la web. Entra con tu usuario y contraseña.</p>
+    <label for="u">Usuario</label><input id="u" autocomplete="username" required>
+    <label for="p">Contraseña</label><input id="p" type="password" autocomplete="current-password" required>
+    <button class="btn full" id="bLogin">Entrar</button>
+    <div class="msg" id="mLogin"></div>
+  </form>
+</div>
+
+<div class="hide" id="vEditor">
+  <div class="top"><div class="in"><span class="logo">Fine Line</span><a href="/" target="_blank">Ver la web ↗</a><button class="btn light small" id="bSalir">Salir</button></div></div>
+  <main>
+    <h1>Artistas y trabajos</h1>
+    <p class="hint">Pulsa en un artista para editarlo. Cuando termines, pulsa «Guardar cambios» abajo.</p>
+    <div id="lista"></div>
+    <button class="btn light" id="bNuevo">+ Añadir artista</button>
+  </main>
+  <div class="bar"><div class="in"><div class="estado" id="estado">Sin cambios</div><button class="btn" id="bGuardar">Guardar cambios</button></div></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+let D=null, sucio=false, abierto=0;
+const api=(r,o={})=>fetch('/api/'+r,{credentials:'same-origin',headers:{'Content-Type':'application/json'},...o}).then(async x=>{const j=await x.json().catch(()=>({})); if(!x.ok) throw Object.assign(new Error(j.error||'Error'),{status:x.status}); return j;});
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function estado(t,c=''){ $('estado').textContent=t; $('estado').className='estado '+c; }
+function cambio(){ sucio=true; estado('Tienes cambios sin guardar'); }
+
+// ---- sesión ----
+(async()=>{ const s=await api('sesion').catch(()=>({ok:false})); if(s.ok) abrir(); else { $('vLogin').classList.remove('hide'); $('u').focus(); } })();
+$('fLogin').onsubmit=async e=>{ e.preventDefault(); $('mLogin').textContent=''; $('bLogin').disabled=true;
+  try{ await api('login',{method:'POST',body:JSON.stringify({usuario:$('u').value,password:$('p').value})}); $('p').value=''; abrir(); }
+  catch(err){ $('mLogin').textContent=err.message; } $('bLogin').disabled=false; };
+$('bSalir').onclick=async()=>{ if(sucio&&!confirm('Tienes cambios sin guardar. ¿Salir igualmente?')) return; await api('logout',{method:'POST'}); location.reload(); };
+async function abrir(){ $('vLogin').classList.add('hide'); $('vEditor').classList.remove('hide'); estado('Cargando…');
+  try{ D=await api('datos'); D.artistas=D.artistas||[]; pintar(); estado('Sin cambios'); }
+  catch(err){ if(err.status===401) location.reload(); else estado(err.message,'err'); } }
+
+// ---- editor ----
+function campo(i,k,l,ph=''){ return `<div><label>${l}</label><input data-i="${i}" data-k="${k}" value="${esc(D.artistas[i][k])}" placeholder="${esc(ph)}"></div>`; }
+function pintar(){
+  $('lista').innerHTML=D.artistas.map((a,i)=>{ const portada=a.portada||(a.trabajos||[])[0]||'';
+    return `<div class="art"><div class="head" data-open="${i}">${portada?`<img src="/${esc(portada)}" alt="">`:'<img alt="">'}<div class="t"><b>${esc(a.nombre)||'Artista sin nombre'}</b><small>${esc(a.estilo)} · ${(a.trabajos||[]).length} trabajos</small></div><span>${abierto===i?'▲':'▼'}</span></div>
+    ${abierto===i?`<div class="body">
+      <div class="grid2">${campo(i,'nombre','Nombre')}${campo(i,'instagram','Instagram (sin @)')}</div>
+      <div class="grid2">${campo(i,'estilo','Estilo')}${campo(i,'estilo_en','Estilo en inglés (opcional)')}</div>
+      <div class="grid2">${campo(i,'etiqueta','Etiqueta (opcional)','Ej.: Fundadora')}${campo(i,'etiqueta_en','Etiqueta en inglés (opcional)','Ej.: Founder')}</div>
+      <div class="sec">Trabajos</div><p class="hint" style="margin:0">La marcada como «Portada» es la foto de su ficha. Usa las flechas para ordenar.</p>
+      <div class="fotos">${(a.trabajos||[]).map((f,j)=>`<div class="foto"><img src="/${esc(f)}" alt="" loading="lazy">${f===portada?'<span class="tag">Portada</span>':''}
+        <div class="ctrls"><span><button data-mv="${j}" data-d="-1">←</button> <button data-mv="${j}" data-d="1">→</button></span><span>${f!==portada?`<button data-port="${j}">Portada</button> `:''}<button data-del="${j}">✕</button></span></div></div>`).join('')}</div>
+      <div class="row"><label class="btn light small upload">+ Subir trabajos<input type="file" id="fFotos" accept="image/jpeg,image/png,image/webp" multiple hidden></label>
+        <button class="btn light small" data-up="${i}">↑ Subir artista</button><button class="btn light small" data-down="${i}">↓ Bajar artista</button>
+        <button class="btn light small danger" data-quitar="${i}">Quitar artista</button></div>
+    </div>`:''}</div>`; }).join('');
+  document.querySelectorAll('[data-open]').forEach(h=>h.onclick=()=>{ const i=+h.dataset.open; abierto=abierto===i?-1:i; pintar(); });
+  document.querySelectorAll('#lista input[data-k]').forEach(inp=>inp.oninput=()=>{ D.artistas[inp.dataset.i][inp.dataset.k]=inp.value; cambio(); });
+  if(abierto<0||!D.artistas[abierto]) return;
+  const a=D.artistas[abierto]; a.trabajos=a.trabajos||[];
+  document.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{ mover(a.trabajos,+b.dataset.mv,+b.dataset.d); cambio(); pintar(); });
+  document.querySelectorAll('[data-port]').forEach(b=>b.onclick=()=>{ a.portada=a.trabajos[+b.dataset.port]; cambio(); pintar(); });
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{ const f=a.trabajos.splice(+b.dataset.del,1)[0]; if(a.portada===f) a.portada=a.trabajos[0]||''; cambio(); pintar(); });
+  document.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{ if(mover(D.artistas,abierto,-1)) abierto--; cambio(); pintar(); });
+  document.querySelectorAll('[data-down]').forEach(b=>b.onclick=()=>{ if(mover(D.artistas,abierto,1)) abierto++; cambio(); pintar(); });
+  document.querySelectorAll('[data-quitar]').forEach(b=>b.onclick=()=>{ if(!confirm(`¿Quitar a ${a.nombre||'este artista'} de la web?`)) return; D.artistas.splice(abierto,1); abierto=-1; cambio(); pintar(); });
+  $('fFotos').onchange=subir;
+}
+function mover(arr,i,d){ const j=i+d; if(j<0||j>=arr.length) return false; [arr[i],arr[j]]=[arr[j],arr[i]]; return true; }
+$('bNuevo').onclick=()=>{ D.artistas.push({nombre:'',etiqueta:'',etiqueta_en:'',estilo:'',estilo_en:'',instagram:'',portada:'',trabajos:[]}); abierto=D.artistas.length-1; cambio(); pintar(); document.querySelector('#lista .art:last-child input').focus(); };
+
+// Reduce la foto en el navegador antes de subirla (máx. 1600 px, JPG)
+function reducir(file){ return new Promise((ok,ko)=>{ const img=new Image(); img.onload=()=>{ const s=Math.min(1,1600/Math.max(img.width,img.height)); const c=document.createElement('canvas'); c.width=Math.round(img.width*s); c.height=Math.round(img.height*s); c.getContext('2d').drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(img.src); ok(c.toDataURL('image/jpeg',.82).split(',')[1]); }; img.onerror=()=>ko(new Error('No se pudo leer la foto')); img.src=URL.createObjectURL(file); }); }
+async function subir(e){
+  const a=D.artistas[abierto], files=[...e.target.files]; e.target.value='';
+  for(const [n,f] of files.entries()){
+    estado(`Subiendo foto ${n+1} de ${files.length}…`);
+    try{ const b64=await reducir(f); const r=await api('foto',{method:'POST',body:JSON.stringify({nombre:(a.nombre||'trabajo')+'.jpg',base64:b64})}); a.trabajos.push(r.ruta); if(!a.portada) a.portada=r.ruta; pintar(); }
+    catch(err){ estado(err.message,'err'); return; }
+  }
+  cambio(); estado('Fotos subidas. Pulsa «Guardar cambios» para que salgan en la web.');
+}
+$('bGuardar').onclick=async()=>{
+  const sinNombre=D.artistas.findIndex(a=>!a.nombre.trim());
+  if(sinNombre>=0){ abierto=sinNombre; pintar(); estado('Falta el nombre de un artista','err'); return; }
+  $('bGuardar').disabled=true; estado('Guardando…');
+  try{ const r=await api('datos',{method:'POST',body:JSON.stringify({datos:D})}); sucio=false;
+    estado(r.publicado?'Guardado. La web se actualiza en un minuto.':'Guardado. Recarga la web para verlo.','ok'); pintar(); }
+  catch(err){ if(err.status===401){ alert('La sesión ha caducado. Vuelve a entrar.'); location.reload(); } else estado(err.message,'err'); }
+  $('bGuardar').disabled=false;
+};
+addEventListener('beforeunload',e=>{ if(sucio){ e.preventDefault(); e.returnValue=''; } });
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+{
+  "artistas": [
+    {
+      "nombre": "Tania",
+      "etiqueta": "Fundadora",
+      "etiqueta_en": "Founder",
+      "estilo": "Fine line delicado, lettering y piezas minimalistas",
+      "estilo_en": "Delicate fine line, lettering and minimal pieces",
+      "instagram": "taniabodyart",
+      "portada": "img/art/tania-06.jpg",
+      "trabajos": [
+        "img/art/tania-01.jpg",
+        "img/art/tania-02.jpg",
+        "img/art/tania-03.jpg",
+        "img/art/tania-04.jpg",
+        "img/art/tania-05.jpg",
+        "img/art/tania-06.jpg",
+        "img/art/tania-07.jpg",
+        "img/art/tania-08.jpg"
+      ]
+    },
+    {
+      "nombre": "Maíra Basso",
+      "etiqueta": "",
+      "etiqueta_en": "",
+      "estilo": "Botánica, mini realismo y fine line",
+      "estilo_en": "Botanical, micro realism and fine line",
+      "instagram": "mairabasso_tattoo",
+      "portada": "img/art/maira-01.jpg",
+      "trabajos": [
+        "img/art/maira-01.jpg",
+        "img/art/maira-02.jpg",
+        "img/art/maira-03.jpg",
+        "img/art/maira-04.jpg",
+        "img/art/maira-05.jpg",
+        "img/art/maira-06.jpg",
+        "img/art/maira-07.jpg",
+        "img/art/maira-08.jpg"
+      ]
+    },
+    {
+      "nombre": "Juan Rueda",
+      "etiqueta": "",
+      "etiqueta_en": "",
+      "estilo": "Fine line, minimal y tinta roja",
+      "estilo_en": "Fine line, minimal and red ink",
+      "instagram": "juanruedatattoo",
+      "portada": "img/art/juanrueda-02.jpg",
+      "trabajos": [
+        "img/art/juanrueda-01.jpg",
+        "img/art/juanrueda-02.jpg",
+        "img/art/juanrueda-03.jpg",
+        "img/art/juanrueda-04.jpg",
+        "img/art/juanrueda-05.jpg",
+        "img/art/juanrueda-06.jpg",
+        "img/art/juanrueda-07.jpg",
+        "img/art/juanrueda-08.jpg"
+      ]
+    },
+    {
+      "nombre": "Juanopla",
+      "etiqueta": "",
+      "etiqueta_en": "",
+      "estilo": "Realismo black & grey y piezas grandes",
+      "estilo_en": "Black & grey realism and large pieces",
+      "instagram": "juanoplatattoo",
+      "portada": "img/art/juanopla-03.jpg",
+      "trabajos": [
+        "img/art/juanopla-01.jpg",
+        "img/art/juanopla-02.jpg",
+        "img/art/juanopla-03.jpg",
+        "img/art/juanopla-04.jpg",
+        "img/art/juanopla-05.jpg",
+        "img/art/juanopla-06.jpg",
+        "img/art/juanopla-07.jpg",
+        "img/art/juanopla-08.jpg"
+      ]
+    }
+  ]
+}

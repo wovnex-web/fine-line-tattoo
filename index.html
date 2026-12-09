@@ -287,7 +287,7 @@ footer .credit a{color:var(--soft)}
         <a class="btn ghost" href="#trabajos" data-i="h5">Ver trabajos</a>
       </div>
       <div class="badges">
-        <div class="badge"><b>4</b><span data-i="b2">artistas residentes</span></div>
+        <div class="badge"><b id="nart">4</b><span data-i="b2">artistas residentes</span></div>
         <div class="badge"><b>13,6k</b><span data-i="b1">seguidores en Instagram</span></div>
         <div class="badge"><b>Walk-in</b><span data-i="b3">sin cita, si hay hueco</span></div>
       </div>
@@ -308,28 +308,11 @@ footer .credit a{color:var(--soft)}
     <div class="head reveal">
       <div>
         <div class="eyebrow" data-i="a0">El equipo</div>
-        <h2 data-i="a1">Cuatro artistas, <em>cuatro estilos</em></h2>
+        <h2 data-i="a1">Nuestros artistas, <em>cada uno con su estilo</em></h2>
       </div>
       <p class="lead" data-i="a2">Cada artista tiene su firma. Elige con quién quieres tatuarte o déjate aconsejar: te asignamos a quien mejor encaje con tu idea.</p>
     </div>
-    <div class="artists">
-      <article class="artist reveal" data-go="tania">
-        <div class="ph"><img src="img/art/tania-06.jpg" alt="Trabajo de Tania" loading="lazy"></div>
-        <div class="tx"><span class="tag" data-i="t0">Fundadora</span><h3>Tania</h3><p class="role" data-i="r1">Fine line delicado, lettering y piezas minimalistas</p><a class="ig" href="https://www.instagram.com/taniabodyart/" target="_blank" rel="noopener">@taniabodyart</a><br><span class="more" data-i="mo">Ver sus trabajos →</span></div>
-      </article>
-      <article class="artist reveal" data-go="maira">
-        <div class="ph"><img src="img/art/maira-01.jpg" alt="Trabajo de Maíra Basso" loading="lazy"></div>
-        <div class="tx"><h3>Maíra Basso</h3><p class="role" data-i="r2">Botánica, mini realismo y fine line</p><a class="ig" href="https://www.instagram.com/mairabasso_tattoo/" target="_blank" rel="noopener">@mairabasso_tattoo</a><br><span class="more" data-i="mo">Ver sus trabajos →</span></div>
-      </article>
-      <article class="artist reveal" data-go="juanrueda">
-        <div class="ph"><img src="img/art/juanrueda-02.jpg" alt="Trabajo de Juan Rueda" loading="lazy"></div>
-        <div class="tx"><h3>Juan Rueda</h3><p class="role" data-i="r3">Fine line, minimal y tinta roja</p><a class="ig" href="https://www.instagram.com/juanruedatattoo/" target="_blank" rel="noopener">@juanruedatattoo</a><br><span class="more" data-i="mo">Ver sus trabajos →</span></div>
-      </article>
-      <article class="artist reveal" data-go="juanopla">
-        <div class="ph"><img src="img/art/juanopla-03.jpg" alt="Trabajo de Juanopla" loading="lazy"></div>
-        <div class="tx"><h3>Juanopla</h3><p class="role" data-i="r4">Realismo black &amp; grey y piezas grandes</p><a class="ig" href="https://www.instagram.com/juanoplatattoo/" target="_blank" rel="noopener">@juanoplatattoo</a><br><span class="more" data-i="mo">Ver sus trabajos →</span></div>
-      </article>
-    </div>
+    <div class="artists" id="artists"></div>
   </div>
 </section>
 
@@ -342,10 +325,6 @@ footer .credit a{color:var(--soft)}
       </div>
       <div class="filters" id="filters">
         <button class="on" data-f="all" data-i="f0">Todos</button>
-        <button data-f="tania">Tania · 8</button>
-        <button data-f="maira">Maíra · 8</button>
-        <button data-f="juanrueda">Juan Rueda · 8</button>
-        <button data-f="juanopla">Juanopla · 8</button>
       </div>
     </div>
     <div class="grid" id="grid"></div>
@@ -428,10 +407,6 @@ footer .credit a{color:var(--soft)}
           <div class="lbl"><span class="num">5</span><span data-i="l5">¿Con quién?</span><span class="opt" data-i="opt">opcional</span></div>
           <div class="chips" data-name="artist">
             <button type="button" class="chip" data-i="aa0">Me da igual</button>
-            <button type="button" class="chip">Tania</button>
-            <button type="button" class="chip">Maíra</button>
-            <button type="button" class="chip">Juan Rueda</button>
-            <button type="button" class="chip">Juanopla</button>
           </div>
         </div>
         <div class="q">
@@ -513,12 +488,29 @@ footer .credit a{color:var(--soft)}
 <div class="lb" id="lb"><button class="x" aria-label="Cerrar">×</button><button class="p" aria-label="Anterior">‹</button><img alt=""><button class="n" aria-label="Siguiente">›</button><div class="cap"></div></div>
 
 <script>
+// Artistas y trabajos: salen de content/datos.json, que se edita desde el panel (/admin)
+const ARTS=(()=>{ const x=new XMLHttpRequest(); x.open('GET','content/datos.json?v='+Date.now(),false); x.send();
+  const slug=t=>String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'artista';
+  const usados={}; return JSON.parse(x.responseText).artistas.map(a=>{ let id=slug(a.nombre); while(usados[id]) id+='-2'; usados[id]=1; return {...a,id}; }); })();
+(()=>{
+  const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const bi=(tag,cls,es,en)=>es?`<${tag} class="${cls}" data-es="${esc(es)}" data-en="${esc(en||es)}">${esc(es)}</${tag}>`:'';
+  document.getElementById('artists').innerHTML=ARTS.map(a=>`<article class="artist reveal" data-go="${esc(a.id)}">
+    <div class="ph"><img src="${esc(a.portada||(a.trabajos||[])[0]||'')}" alt="Trabajo de ${esc(a.nombre)}" loading="lazy"></div>
+    <div class="tx">${bi('span','tag',a.etiqueta,a.etiqueta_en)}<h3>${esc(a.nombre)}</h3>${bi('p','role',a.estilo,a.estilo_en)}${a.instagram?`<a class="ig" href="https://www.instagram.com/${esc(a.instagram)}/" target="_blank" rel="noopener">@${esc(a.instagram)}</a><br>`:''}<span class="more" data-i="mo">Ver sus trabajos →</span></div>
+  </article>`).join('');
+  document.getElementById('filters').insertAdjacentHTML('beforeend',ARTS.map(a=>`<button data-f="${esc(a.id)}">${esc(a.nombre)} · ${(a.trabajos||[]).length}</button>`).join(''));
+  document.querySelector('.chips[data-name="artist"]').insertAdjacentHTML('beforeend',ARTS.map(a=>`<button type="button" class="chip">${esc(a.nombre)}</button>`).join(''));
+  document.getElementById('nart').textContent=ARTS.length;
+})();
+</script>
+<script>
 const PHONE='34611946237';
-const NAMES={tania:'Tania',maira:'Maíra Basso',juanrueda:'Juan Rueda',juanopla:'Juanopla',studio:'Fine Line'};
-const ORDER=['maira','tania','juanrueda','juanopla'];
+const NAMES={studio:'Fine Line'}; ARTS.forEach(a=>NAMES[a.id]=a.nombre);
 // gallery
 const grid=document.getElementById('grid'); const items=[];
-for(let i=1;i<=8;i++){ ORDER.forEach(a=>items.push({a,src:`img/art/${a}-${String(i).padStart(2,'0')}.jpg`})); }
+const maxN=Math.max(0,...ARTS.map(a=>(a.trabajos||[]).length));
+for(let i=0;i<maxN;i++){ ARTS.forEach(a=>{ const t=(a.trabajos||[])[i]; if(t) items.push({a:a.id,src:t}); }); }
 items.forEach((it,k)=>{ const f=document.createElement('figure'); f.dataset.a=it.a; f.innerHTML=`<img src="${it.src}" alt="Tatuaje de ${NAMES[it.a]}" loading="lazy"><figcaption>${NAMES[it.a]}</figcaption>`; f.onclick=()=>openLb(k); grid.appendChild(f); });
 let cur='all';
 function filt(f){ cur=f; document.querySelectorAll('#filters button').forEach(b=>b.classList.toggle('on',b.dataset.f===f)); grid.querySelectorAll('figure').forEach(fg=>fg.classList.toggle('hide',f!=='all'&&fg.dataset.a!==f)); }
@@ -593,7 +585,7 @@ document.getElementById('form').addEventListener('submit',e=>{
 const EN={n1:'Artists',n2:'Work',n3:'Walk-ins',n4:'Aftercare',n5:'Contact',navcta:'Book',
 h0:'Tattoo Gallery · Valencia',h2:'and much more',h3:'Fine line, botanical, micro realism and realism tattoos in Valencia. Tell us your idea in one minute and we\'ll reply on WhatsApp.',h4:'Tell us your idea',h5:'See our work',
 b1:'Instagram followers',b2:'resident artists',b3:'no appointment, if there\'s a slot',rt:'635 Google reviews',mo:'See their work →',fl:'Book now',
-a0:'The team',a1:'Four artists, <em>four styles</em>',a2:'Every artist has their own signature. Choose who you want to get tattooed by, or let us advise you: we\'ll match you with whoever best fits your idea.',
+a0:'The team',a1:'Our artists, <em>each with their own style</em>',a2:'Every artist has their own signature. Choose who you want to get tattooed by, or let us advise you: we\'ll match you with whoever best fits your idea.',
 t0:'Founder',r1:'Delicate fine line, lettering and minimal pieces',r2:'Botanical, micro realism and fine line',r3:'Fine line, minimal and red ink',r4:'Black &amp; grey realism and large pieces',
 g0:'Portfolio',g1:'Recent <em>work</em>',f0:'All',
 w0:'Walk-ins &amp; flash',w1:'Fancy a tattoo <em>today?</em>',w2:'Small pieces need no appointment: drop by the studio and, if there\'s a slot, we\'ll tattoo you on the spot. Pick one of our flash designs or bring your idea.',
@@ -613,6 +605,7 @@ const PH={es:{ph1:'Tu nombre',ph2:'Ej.: una rama de olivo fine line con el nombr
 function setLang(l){ LANG=l; document.documentElement.lang=l;
   document.querySelectorAll('[data-i]').forEach(e=>{ const v=l==='en'?EN[e.dataset.i]:ES[e.dataset.i]; if(v!==undefined) e.innerHTML=v; });
   document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=PH[l][e.dataset.ph]);
+  document.querySelectorAll('[data-es]').forEach(e=>e.textContent=l==='en'?e.dataset.en:e.dataset.es);
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
   mq(l); build(); }
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));

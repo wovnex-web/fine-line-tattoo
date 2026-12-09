@@ -20,8 +20,7 @@ module.exports = async (req, res) => {
   let f = fallos.get(ip);
   if (f && f.hasta && f.hasta <= ahora) { fallos.delete(ip); f = null; }
   if (f && f.hasta) {
-    const min = Math.ceil((f.hasta - ahora) / 60000);
-    return res.status(429).json({ error: `Demasiados intentos fallidos. Vuelve a probar en ${min} minuto${min === 1 ? '' : 's'}.` });
+    return res.status(429).json({ error: 'Demasiados intentos fallidos. Vuelve a probar más tarde.' });
   }
 
   const { usuario = '', password = '' } = req.body || {};
@@ -33,7 +32,7 @@ module.exports = async (req, res) => {
     if (f.n >= MAX_FALLOS) f.hasta = ahora + BLOQUEO_MS;
     fallos.set(ip, f);
     if (fallos.size > 5000) fallos.delete(fallos.keys().next().value);
-    if (f.hasta) return res.status(429).json({ error: 'Demasiados intentos fallidos. Vuelve a probar en 15 minutos.' });
+    if (f.hasta) return res.status(429).json({ error: 'Demasiados intentos fallidos. Vuelve a probar más tarde.' });
     const quedan = MAX_FALLOS - f.n;
     return res.status(401).json({ error: quedan === 1 ? "Usuario o contraseña incorrectos. Te queda 1 intento." : `Usuario o contraseña incorrectos. Te quedan ${quedan} intentos.` });
   }

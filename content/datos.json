@@ -1,4 +1,436 @@
 {
+  "negocio": {
+    "telefono": "611 94 62 37",
+    "instagram": "finelinetattoogallery_",
+    "direccion": "C/ Profesor Higinio Noja, 4",
+    "cp": "46023",
+    "ciudad": "Valencia",
+    "seguidores": "13,6k",
+    "nota": "5,0"
+  },
+  "fotos": {
+    "portada1": "img/art/maira-04.jpg",
+    "portada2": "img/art/tania-06.jpg",
+    "portada3": "img/art/juanrueda-02.jpg",
+    "walkin1": "img/art/flash-fallas.jpg",
+    "walkin2": "img/art/studio-04.jpg"
+  },
+  "cinta": {
+    "es": [
+      "Fine line",
+      "Micro realismo",
+      "Botánico",
+      "Realismo",
+      "Lettering",
+      "Tinta roja",
+      "Walk-ins",
+      "Flash"
+    ],
+    "en": [
+      "Fine line",
+      "Micro realism",
+      "Botanical",
+      "Realism",
+      "Lettering",
+      "Red ink",
+      "Walk-ins",
+      "Flash"
+    ]
+  },
+  "textos": {
+    "n1": {
+      "es": "Artistas",
+      "en": "Artists"
+    },
+    "n2": {
+      "es": "Trabajos",
+      "en": "Work"
+    },
+    "n3": {
+      "es": "Walk-ins",
+      "en": "Walk-ins"
+    },
+    "n4": {
+      "es": "Cuidados",
+      "en": "Aftercare"
+    },
+    "n5": {
+      "es": "Contacto",
+      "en": "Contact"
+    },
+    "navcta2": {
+      "es": "Pedir cita",
+      "en": "Book now"
+    },
+    "navcta": {
+      "es": "Reservar",
+      "en": "Book"
+    },
+    "h0": {
+      "es": "Tattoo Gallery · Valencia",
+      "en": "Tattoo Gallery · Valencia"
+    },
+    "h2": {
+      "es": "y mucho más",
+      "en": "and much more"
+    },
+    "h3": {
+      "es": "Tatuajes fine line, botánicos, micro realismo y realismo en Valencia. Cuéntanos tu idea en un minuto y te respondemos por WhatsApp.",
+      "en": "Fine line, botanical, micro realism and realism tattoos in Valencia. Tell us your idea in one minute and we'll reply on WhatsApp."
+    },
+    "h4": {
+      "es": "Cuéntanos tu idea",
+      "en": "Tell us your idea"
+    },
+    "h5": {
+      "es": "Ver trabajos",
+      "en": "See our work"
+    },
+    "b2": {
+      "es": "artistas residentes",
+      "en": "resident artists"
+    },
+    "b1": {
+      "es": "seguidores en Instagram",
+      "en": "Instagram followers"
+    },
+    "b3": {
+      "es": "sin cita, si hay hueco",
+      "en": "no appointment, if there's a slot"
+    },
+    "rt": {
+      "es": "635 reseñas en Google",
+      "en": "635 Google reviews"
+    },
+    "a0": {
+      "es": "El equipo",
+      "en": "The team"
+    },
+    "a1": {
+      "es": "Nuestros artistas, *cada uno con su estilo*",
+      "en": "Our artists, *each with their own style*"
+    },
+    "a2": {
+      "es": "Cada artista tiene su firma. Elige con quién quieres tatuarte o déjate aconsejar: te asignamos a quien mejor encaje con tu idea.",
+      "en": "Every artist has their own signature. Choose who you want to get tattooed by, or let us advise you: we'll match you with whoever best fits your idea."
+    },
+    "mo": {
+      "es": "Ver sus trabajos →",
+      "en": "See their work →"
+    },
+    "g0": {
+      "es": "Portfolio",
+      "en": "Portfolio"
+    },
+    "g1": {
+      "es": "Trabajos *recientes*",
+      "en": "Recent *work*"
+    },
+    "f0": {
+      "es": "Todos",
+      "en": "All"
+    },
+    "w0": {
+      "es": "Walk-ins & flash",
+      "en": "Walk-ins & flash"
+    },
+    "w1": {
+      "es": "¿Te apetece tatuarte *hoy?*",
+      "en": "Fancy a tattoo *today?*"
+    },
+    "w2": {
+      "es": "Para piezas pequeñas no hace falta cita: pásate por el estudio y, si hay hueco, te tatuamos en el momento. Elige uno de nuestros flash o trae tu idea.",
+      "en": "Small pieces need no appointment: drop by the studio and, if there's a slot, we'll tattoo you on the spot. Pick one of our flash designs or bring your idea."
+    },
+    "p1": {
+      "es": "Flash disponibles",
+      "en": "Flash available"
+    },
+    "p1b": {
+      "es": "Diseños únicos de Valencia, Fallas y temporada. Cuando se tatúa, no se repite.",
+      "en": "One-off Valencia, Fallas and seasonal designs. Once tattooed, never repeated."
+    },
+    "p2": {
+      "es": "Diseño a medida",
+      "en": "Custom design"
+    },
+    "p2b": {
+      "es": "Para piezas personalizadas, cuéntanos tu idea y la dibujamos contigo.",
+      "en": "For custom pieces, tell us your idea and we'll draw it with you."
+    },
+    "p3": {
+      "es": "Tarjetas regalo",
+      "en": "Gift cards"
+    },
+    "p3b": {
+      "es": "Regala un tatuaje: tenemos tarjetas regalo en el estudio.",
+      "en": "Give a tattoo: gift cards available at the studio."
+    },
+    "w3": {
+      "es": "Pedir cita",
+      "en": "Book an appointment"
+    },
+    "r0": {
+      "es": "Reserva",
+      "en": "Booking"
+    },
+    "rq1": {
+      "es": "Cuéntanos tu idea *en un minuto*",
+      "en": "Tell us your idea *in one minute*"
+    },
+    "rq2": {
+      "es": "Rellena lo que sepas, pulsa el botón y se abrirá WhatsApp con tu mensaje ya escrito. Solo te quedará adjuntar las fotos de referencia y enviarlo.",
+      "en": "Fill in what you know, tap the button and WhatsApp will open with your message already written. Just attach your reference photos and send it."
+    },
+    "l1": {
+      "es": "¿Cómo te llamas?",
+      "en": "What's your name?"
+    },
+    "e1": {
+      "es": "Dinos tu nombre para poder responderte.",
+      "en": "Tell us your name so we can reply."
+    },
+    "l2": {
+      "es": "¿Qué te quieres tatuar?",
+      "en": "What would you like to get?"
+    },
+    "e2": {
+      "es": "Cuéntanos aunque sea en dos palabras.",
+      "en": "Tell us, even in two words."
+    },
+    "l3": {
+      "es": "Tamaño aproximado",
+      "en": "Approximate size"
+    },
+    "s1": {
+      "es": "Moneda",
+      "en": "Coin"
+    },
+    "s2": {
+      "es": "Meñique",
+      "en": "Pinky"
+    },
+    "s3": {
+      "es": "Tarjeta",
+      "en": "Card"
+    },
+    "s4": {
+      "es": "Billete 5 €",
+      "en": "€5 note"
+    },
+    "s5": {
+      "es": "Bolígrafo",
+      "en": "Pen"
+    },
+    "s6": {
+      "es": "Ancho hoja",
+      "en": "Page width"
+    },
+    "s7": {
+      "es": "Planta pie",
+      "en": "Foot sole"
+    },
+    "s8": {
+      "es": "Folio",
+      "en": "A4 sheet"
+    },
+    "s9": {
+      "es": "Muslo",
+      "en": "Thigh"
+    },
+    "s10": {
+      "es": "Espalda",
+      "en": "Back"
+    },
+    "s11": {
+      "es": "No lo sé",
+      "en": "Not sure"
+    },
+    "s11b": {
+      "es": "Aconsejadme",
+      "en": "Advise me"
+    },
+    "l4": {
+      "es": "Zona del cuerpo",
+      "en": "Body placement"
+    },
+    "z1": {
+      "es": "Antebrazo",
+      "en": "Forearm"
+    },
+    "z2": {
+      "es": "Brazo",
+      "en": "Arm"
+    },
+    "z3": {
+      "es": "Muñeca",
+      "en": "Wrist"
+    },
+    "z4": {
+      "es": "Mano / dedos",
+      "en": "Hand / fingers"
+    },
+    "z5": {
+      "es": "Hombro",
+      "en": "Shoulder"
+    },
+    "z6": {
+      "es": "Clavícula",
+      "en": "Collarbone"
+    },
+    "z7": {
+      "es": "Espalda",
+      "en": "Back"
+    },
+    "z8": {
+      "es": "Costillas",
+      "en": "Ribs"
+    },
+    "z9": {
+      "es": "Pierna",
+      "en": "Leg"
+    },
+    "z10": {
+      "es": "Tobillo / pie",
+      "en": "Ankle / foot"
+    },
+    "z11": {
+      "es": "Nuca / cuello",
+      "en": "Neck / nape"
+    },
+    "z12": {
+      "es": "Otra",
+      "en": "Other"
+    },
+    "l5": {
+      "es": "¿Con quién?",
+      "en": "Who with?"
+    },
+    "opt": {
+      "es": "opcional",
+      "en": "optional"
+    },
+    "aa0": {
+      "es": "Me da igual",
+      "en": "Anyone"
+    },
+    "l6": {
+      "es": "¿Para cuándo?",
+      "en": "When?"
+    },
+    "opt2": {
+      "es": "opcional",
+      "en": "optional"
+    },
+    "w_1": {
+      "es": "Lo antes posible",
+      "en": "As soon as possible"
+    },
+    "w_2": {
+      "es": "Este mes",
+      "en": "This month"
+    },
+    "w_3": {
+      "es": "Sin prisa",
+      "en": "No rush"
+    },
+    "sb": {
+      "es": "Enviar por WhatsApp",
+      "en": "Send via WhatsApp"
+    },
+    "sbn": {
+      "es": "📸 Después adjunta en el chat tus fotos de referencia.",
+      "en": "📸 Then attach your reference photos in the chat."
+    },
+    "hint": {
+      "es": "Así llegará tu mensaje",
+      "en": "This is how your message will look"
+    },
+    "ref": {
+      "es": "**¿Dudas con el tamaño?** Elige el objeto que más se parezca. Si no lo tienes claro, marca «No lo sé» y te aconsejamos.",
+      "en": "**Not sure about the size?** Pick the object that looks closest. If unsure, choose “Not sure” and we'll advise you."
+    },
+    "c0": {
+      "es": "Healing",
+      "en": "Healing"
+    },
+    "c1": {
+      "es": "Cuidados *después del tatuaje*",
+      "en": "Tattoo *aftercare*"
+    },
+    "c2": {
+      "es": "Un fine line necesita mimo para que cure limpio y nítido. Estos son los básicos; en el estudio te lo explicamos todo.",
+      "en": "Fine line needs care to heal clean and crisp. These are the basics; we'll explain everything at the studio."
+    },
+    "k1": {
+      "es": "Lava suave",
+      "en": "Wash gently"
+    },
+    "k1b": {
+      "es": "Agua tibia y jabón neutro, dos o tres veces al día. Seca a toquecitos, sin frotar.",
+      "en": "Lukewarm water and mild soap, two or three times a day. Pat dry, don't rub."
+    },
+    "k2": {
+      "es": "Hidrata poco",
+      "en": "Moisturise lightly"
+    },
+    "k2b": {
+      "es": "Una capa fina de crema cicatrizante. Que la piel respire, sin empapar.",
+      "en": "A thin layer of healing cream. Let the skin breathe."
+    },
+    "k3": {
+      "es": "Nada de sol ni agua",
+      "en": "No sun or water"
+    },
+    "k3b": {
+      "es": "Evita playa, piscina y sol directo las primeras semanas.",
+      "en": "Avoid beach, pool and direct sun for the first weeks."
+    },
+    "k4": {
+      "es": "No rasques",
+      "en": "Don't scratch"
+    },
+    "k4b": {
+      "es": "Picará al pelar. Déjalo curar solo; si tienes dudas, escríbenos.",
+      "en": "It will itch while peeling. Let it heal on its own; message us if in doubt."
+    },
+    "v1": {
+      "es": "Lo que dicen de nosotros",
+      "en": "What people say"
+    },
+    "v2": {
+      "es": "Un 5,0 de media en 635 reseñas de Google. Gracias a cada persona que ha confiado su piel en nosotros.",
+      "en": "A 5.0 average across 635 Google reviews. Thanks to everyone who has trusted us with their skin."
+    },
+    "v3": {
+      "es": "Ver reseñas",
+      "en": "See reviews"
+    },
+    "o0": {
+      "es": "Visítanos",
+      "en": "Visit us"
+    },
+    "o1": {
+      "es": "Te esperamos *en Valencia*",
+      "en": "See you *in Valencia*"
+    },
+    "o2": {
+      "es": "Dirección",
+      "en": "Address"
+    },
+    "o3": {
+      "es": "Cuéntanos tu idea",
+      "en": "Tell us your idea"
+    },
+    "credit": {
+      "es": "Web de muestra diseñada por",
+      "en": "Sample website designed by"
+    },
+    "fl": {
+      "es": "Pedir cita",
+      "en": "Book now"
+    }
+  },
   "artistas": [
     {
       "nombre": "Tania",

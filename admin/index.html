@@ -53,7 +53,20 @@ h1{font-size:1.25rem;margin:.4rem 0 .2rem}
 .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:6}
 .bar .in{max-width:900px;margin:0 auto;padding:.8rem 1rem;display:flex;align-items:center;gap:1rem}
 .estado{flex:1;font-size:.9rem;color:var(--soft)}.estado.ok{color:var(--ok)}.estado.err{color:var(--err)}
-@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:.2rem 0 1rem}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.5rem 1rem;font-weight:600;cursor:pointer;color:var(--soft)}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.card{background:var(--card);border-radius:16px;padding:1rem 1.1rem 1.3rem;margin-bottom:1rem}
+.card h2{font-size:1.02rem;margin-bottom:.2rem}
+textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;font:inherit;resize:vertical;min-height:2.6rem;background:#fff}
+textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+.tx2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.2rem}
+.tx2 small{display:block;color:var(--soft);font-size:.72rem;margin-bottom:.2rem}
+.fotoweb{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.8rem;margin-top:.6rem}
+.fotoweb figure{margin:0}.fotoweb img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;background:#eee;display:block}
+.fotoweb figcaption{font-size:.8rem;font-weight:600;margin:.35rem 0}
+details.card summary{cursor:pointer;font-weight:600}
+@media(max-width:640px){.grid2,.tx2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -72,10 +85,22 @@ h1{font-size:1.25rem;margin:.4rem 0 .2rem}
 <div class="hide" id="vEditor">
   <div class="top"><div class="in"><span class="logo">Fine Line</span><a href="/" target="_blank">Ver la web ↗</a><button class="btn light small" id="bSalir">Salir</button></div></div>
   <main>
-    <h1>Artistas y trabajos</h1>
-    <p class="hint">Pulsa en un artista para editarlo. Cuando termines, pulsa «Guardar cambios» abajo.</p>
-    <div id="lista"></div>
-    <button class="btn light" id="bNuevo">+ Añadir artista</button>
+    <div class="tabs" id="tabs"><button data-t="tArt" class="on">Artistas y trabajos</button><button data-t="tTxt">Textos</button><button data-t="tCon">Contacto</button><button data-t="tFot">Fotos de la web</button></div>
+    <section id="tArt">
+      <p class="hint">Pulsa en un artista para editarlo. Cuando termines, pulsa «Guardar cambios» abajo.</p>
+      <div id="lista"></div>
+      <button class="btn light" id="bNuevo">+ Añadir artista</button>
+    </section>
+    <section id="tTxt" class="hide">
+      <p class="hint">Todos los textos de la web, en español y en inglés. Truco: lo que pongas entre *asteriscos* sale en cursiva de color, y entre **dos asteriscos** en negrita.</p>
+      <div id="textos"></div>
+    </section>
+    <section id="tCon" class="hide"><div class="card" id="contacto"></div></section>
+    <section id="tFot" class="hide">
+      <div class="card"><h2>Fotos de la web</h2><p class="hint" style="margin:0">Las fotos de la portada y de la sección de walk-ins. Las de los artistas se cambian en «Artistas y trabajos».</p><div class="fotoweb" id="fotoweb"></div></div>
+      <div class="card"><h2>Cinta de estilos</h2><p class="hint" style="margin:0">Las palabras que pasan en movimiento debajo de la portada. Una por línea.</p>
+        <div class="tx2"><div><small>Español</small><textarea id="cintaEs" rows="8"></textarea></div><div><small>Inglés</small><textarea id="cintaEn" rows="8"></textarea></div></div></div>
+    </section>
   </main>
   <div class="bar"><div class="in"><div class="estado" id="estado">Sin cambios</div><button class="btn" id="bGuardar">Guardar cambios</button></div></div>
 </div>
@@ -96,7 +121,7 @@ $('fLogin').onsubmit=async e=>{ e.preventDefault(); $('mLogin').textContent=''; 
   catch(err){ $('mLogin').textContent=err.message; } $('bLogin').disabled=false; };
 $('bSalir').onclick=async()=>{ if(sucio&&!confirm('Tienes cambios sin guardar. ¿Salir igualmente?')) return; await api('logout',{method:'POST'}); location.reload(); };
 async function abrir(){ $('vLogin').classList.add('hide'); $('vEditor').classList.remove('hide'); estado('Cargando…');
-  try{ D=await api('datos'); D.artistas=D.artistas||[]; pintar(); estado('Sin cambios'); }
+  try{ D=await api('datos'); D.artistas=D.artistas||[]; pintar(); pintarResto(); estado('Sin cambios'); }
   catch(err){ if(err.status===401) location.reload(); else estado(err.message,'err'); } }
 
 // ---- editor ----
@@ -127,6 +152,57 @@ function pintar(){
   document.querySelectorAll('[data-quitar]').forEach(b=>b.onclick=()=>{ if(!confirm(`¿Quitar a ${a.nombre||'este artista'} de la web?`)) return; D.artistas.splice(abierto,1); abierto=-1; cambio(); pintar(); });
   $('fFotos').onchange=subir;
 }
+
+// ---- pestañas ----
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b)); ['tArt','tTxt','tCon','tFot'].forEach(id=>$(id).classList.toggle('hide',id!==b.dataset.t)); scrollTo(0,0); });
+
+// ---- textos ----
+const GRUPOS=[
+ ['Menú',{n1:'Menú: Artistas',n2:'Menú: Trabajos',n3:'Menú: Walk-ins',n4:'Menú: Cuidados',n5:'Menú: Contacto',navcta:'Botón de arriba',navcta2:'Botón del menú en móvil',fl:'Botón flotante'}],
+ ['Portada',{h0:'Texto pequeño de arriba',h2:'Título (al lado de «Fine line»)',h3:'Texto de presentación',h4:'Botón 1',h5:'Botón 2',b2:'Debajo del nº de artistas',b1:'Debajo de los seguidores',b3:'Debajo de «Walk-in»',rt:'Reseñas (debajo de la nota)'}],
+ ['Artistas',{a0:'Texto pequeño',a1:'Título',a2:'Texto',mo:'Enlace de cada artista'}],
+ ['Trabajos',{g0:'Texto pequeño',g1:'Título',f0:'Filtro «Todos»'}],
+ ['Walk-ins',{w0:'Texto pequeño',w1:'Título',w2:'Texto',p1:'Punto 1: título',p1b:'Punto 1: texto',p2:'Punto 2: título',p2b:'Punto 2: texto',p3:'Punto 3: título',p3b:'Punto 3: texto',w3:'Botón'}],
+ ['Cuidados',{c0:'Texto pequeño',c1:'Título',c2:'Texto',k1:'Consejo 1: título',k1b:'Consejo 1: texto',k2:'Consejo 2: título',k2b:'Consejo 2: texto',k3:'Consejo 3: título',k3b:'Consejo 3: texto',k4:'Consejo 4: título',k4b:'Consejo 4: texto'}],
+ ['Reseñas',{v1:'Título',v2:'Texto',v3:'Botón'}],
+ ['Contacto',{o0:'Texto pequeño',o1:'Título',o2:'«Dirección»',o3:'Botón'}],
+ ['Formulario de reserva',{r0:'Texto pequeño',rq1:'Título',rq2:'Texto',l1:'Pregunta 1',e1:'Aviso si falta el nombre',l2:'Pregunta 2',e2:'Aviso si falta la idea',l3:'Pregunta 3',l4:'Pregunta 4',l5:'Pregunta 5',l6:'Pregunta 6',opt:'«opcional» (5)',opt2:'«opcional» (6)',aa0:'Opción «Me da igual»',w_1:'Cuándo: opción 1',w_2:'Cuándo: opción 2',w_3:'Cuándo: opción 3',sb:'Botón de enviar',sbn:'Nota debajo del botón',hint:'Texto del móvil de ejemplo',ref:'Ayuda del tamaño'}],
+ ['Tamaños y zonas del formulario',{s1:'3 cm',s2:'5 cm',s3:'7 cm',s4:'10 cm',s5:'15 cm',s6:'20 cm',s7:'25 cm',s8:'30 cm',s9:'40 cm',s10:'50+ cm',s11:'«No lo sé»',s11b:'Debajo de «No lo sé»',z1:'Zona 1',z2:'Zona 2',z3:'Zona 3',z4:'Zona 4',z5:'Zona 5',z6:'Zona 6',z7:'Zona 7',z8:'Zona 8',z9:'Zona 9',z10:'Zona 10',z11:'Zona 11',z12:'Zona 12'}],
+ ['Pie de página',{credit:'Crédito'}]];
+function pintarTextos(){
+  D.textos=D.textos||{}; const usados=new Set();
+  const campo=(k,l)=>{ usados.add(k); const v=D.textos[k]||{es:'',en:''}; const filas=Math.max(1,Math.ceil(Math.max((v.es||'').length,(v.en||'').length)/55));
+    return `<div style="margin-top:.8rem"><label style="margin:0 0 .2rem">${esc(l)}</label><div class="tx2"><div><small>Español</small><textarea rows="${filas}" data-tk="${k}" data-tl="es">${esc(v.es)}</textarea></div><div><small>Inglés</small><textarea rows="${filas}" data-tk="${k}" data-tl="en">${esc(v.en)}</textarea></div></div></div>`; };
+  let h=GRUPOS.map(([t,ks],i)=>`<details class="card"${i===1?' open':''}><summary>${esc(t)}</summary>${Object.entries(ks).filter(([k])=>D.textos[k]).map(([k,l])=>campo(k,l)).join('')}</details>`).join('');
+  const resto=Object.keys(D.textos).filter(k=>!usados.has(k));
+  if(resto.length) h+=`<details class="card"><summary>Otros textos</summary>${resto.map(k=>campo(k,'Texto')).join('')}</details>`;
+  $('textos').innerHTML=h;
+  document.querySelectorAll('[data-tk]').forEach(t=>t.oninput=()=>{ const o=D.textos[t.dataset.tk]=D.textos[t.dataset.tk]||{es:'',en:''}; o[t.dataset.tl]=t.value; cambio(); });
+}
+
+// ---- contacto ----
+const CAMPOS_CON=[['telefono','Teléfono / WhatsApp','611 94 62 37'],['instagram','Instagram del estudio (sin @)',''],['direccion','Dirección','C/ ..., 4'],['cp','Código postal',''],['ciudad','Ciudad',''],['seguidores','Seguidores en Instagram','13,6k'],['nota','Nota en Google','5,0']];
+function pintarContacto(){
+  D.negocio=D.negocio||{};
+  $('contacto').innerHTML='<h2>Datos de contacto</h2><p class="hint" style="margin:0">Se cambian en toda la web a la vez: cabecera, contacto, mapa, pie y el botón de WhatsApp. El nº de reseñas está en Textos → Portada y Reseñas.</p><div class="grid2">'+
+    CAMPOS_CON.map(([k,l,ph])=>`<div><label>${esc(l)}</label><input data-nk="${k}" value="${esc(D.negocio[k])}" placeholder="${esc(ph)}"></div>`).join('')+'</div>';
+  document.querySelectorAll('[data-nk]').forEach(i=>i.oninput=()=>{ D.negocio[i.dataset.nk]=i.value.trim(); cambio(); });
+}
+
+// ---- fotos de la web y cinta ----
+const FOTOS=[['portada1','Portada: foto grande'],['portada2','Portada: foto 2'],['portada3','Portada: foto 3'],['walkin1','Walk-ins: foto 1'],['walkin2','Walk-ins: foto 2']];
+function pintarFotos(){
+  D.fotos=D.fotos||{};
+  $('fotoweb').innerHTML=FOTOS.map(([k,l])=>`<figure><img src="/${esc(D.fotos[k]||'')}" alt=""><figcaption>${esc(l)}</figcaption><label class="btn light small upload">Cambiar foto<input type="file" accept="image/jpeg,image/png,image/webp" data-fk="${k}" hidden></label></figure>`).join('');
+  document.querySelectorAll('[data-fk]').forEach(inp=>inp.onchange=async e=>{ const f=e.target.files[0]; e.target.value=''; if(!f) return;
+    estado('Subiendo foto…'); try{ const r=await api('foto',{method:'POST',body:JSON.stringify({nombre:inp.dataset.fk+'.jpg',base64:await reducir(f)})}); D.fotos[inp.dataset.fk]=r.ruta; pintarFotos(); cambio(); estado('Foto subida. Pulsa «Guardar cambios» para que salga en la web.'); } catch(err){ estado(err.message,'err'); } });
+  D.cinta=D.cinta||{es:[],en:[]};
+  $('cintaEs').value=(D.cinta.es||[]).join('\n'); $('cintaEn').value=(D.cinta.en||[]).join('\n');
+  const lista=v=>v.split('\n').map(x=>x.trim()).filter(Boolean);
+  $('cintaEs').oninput=()=>{ D.cinta.es=lista($('cintaEs').value); cambio(); };
+  $('cintaEn').oninput=()=>{ D.cinta.en=lista($('cintaEn').value); cambio(); };
+}
+function pintarResto(){ pintarTextos(); pintarContacto(); pintarFotos(); }
 function mover(arr,i,d){ const j=i+d; if(j<0||j>=arr.length) return false; [arr[i],arr[j]]=[arr[j],arr[i]]; return true; }
 $('bNuevo').onclick=()=>{ D.artistas.push({nombre:'',etiqueta:'',etiqueta_en:'',estilo:'',estilo_en:'',instagram:'',portada:'',trabajos:[]}); abierto=D.artistas.length-1; cambio(); pintar(); document.querySelector('#lista .art:last-child input').focus(); };
 

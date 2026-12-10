@@ -85,7 +85,7 @@ details.card summary{cursor:pointer;font-weight:600}
 <div class="hide" id="vEditor">
   <div class="top"><div class="in"><span class="logo">Fine Line</span><a href="/" target="_blank">Ver la web ↗</a><button class="btn light small" id="bSalir">Salir</button></div></div>
   <main>
-    <div class="tabs" id="tabs"><button data-t="tArt" class="on">Artistas y trabajos</button><button data-t="tTxt">Textos</button><button data-t="tCon">Contacto</button><button data-t="tFot">Fotos y flash</button></div>
+    <div class="tabs" id="tabs"><button data-t="tArt" class="on">Artistas y trabajos</button><button data-t="tTxt">Textos</button><button data-t="tCon">Contacto</button><button data-t="tFot">Fotos y flash</button><button data-t="tReg">Tarjetas regalo</button></div>
     <section id="tArt">
       <p class="hint">Pulsa en un artista para editarlo. Cuando termines, pulsa «Guardar cambios» abajo.</p>
       <div id="lista"></div>
@@ -96,6 +96,7 @@ details.card summary{cursor:pointer;font-weight:600}
       <div id="textos"></div>
     </section>
     <section id="tCon" class="hide"><div class="card" id="horarioCard"></div><div class="card" id="contacto"></div></section>
+    <section id="tReg" class="hide"><div class="card" id="regaloCard"></div></section>
     <section id="tFot" class="hide">
       <div class="card"><h2>Fotos del estudio</h2><p class="hint" style="margin:0">Las fotos del apartado «Conoce nuestro estudio»: el local, el equipo trabajando… El texto se cambia en Textos → El estudio.</p>
         <div class="fotos" id="estudioLista"></div>
@@ -165,7 +166,7 @@ function pintar(){
 }
 
 // ---- pestañas ----
-document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b)); ['tArt','tTxt','tCon','tFot'].forEach(id=>$(id).classList.toggle('hide',id!==b.dataset.t)); scrollTo(0,0); });
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b)); ['tArt','tTxt','tCon','tFot','tReg'].forEach(id=>$(id).classList.toggle('hide',id!==b.dataset.t)); scrollTo(0,0); });
 
 // ---- textos ----
 const GRUPOS=[
@@ -174,6 +175,7 @@ const GRUPOS=[
  ['El estudio',{st0:'Texto pequeño',st1:'Título',st2:'Texto'}],
  ['Artistas',{a0:'Texto pequeño',a1:'Título',a2:'Texto',mo:'Enlace de cada artista'}],
  ['Trabajos',{g0:'Texto pequeño',g1:'Título',f0:'Filtro «Todos»'}],
+ ['Tarjetas regalo',{gr0:'Texto pequeño',gr1:'Título',gr2:'Texto',gl1:'Formulario: nombre',gl2:'Formulario: pregunta',gm1:'Opción 1',gm2:'Opción 2',gsb:'Botón'}],
  ['Walk-ins',{w0:'Texto pequeño',w1:'Título',w2:'Texto',p1:'Punto 1: título',p1b:'Punto 1: texto',p2:'Punto 2: título',p2b:'Punto 2: texto',p3:'Punto 3: título',p3b:'Punto 3: texto',fx0:'Flash: título',fx1:'Flash: texto',w3:'Botón'}],
  ['Cuidados',{c0:'Texto pequeño',c1:'Título',c2:'Texto',k1:'Consejo 1: título',k1b:'Consejo 1: texto',k2:'Consejo 2: título',k2b:'Consejo 2: texto',k3:'Consejo 3: título',k3b:'Consejo 3: texto',k4:'Consejo 4: título',k4b:'Consejo 4: texto'}],
  ['Reseñas',{v1:'Título',v2:'Texto',v3:'Botón'}],
@@ -252,7 +254,26 @@ function pintarHorario(){
   $('bHorNueva').onclick=()=>{ D.horario.push({dias:'',dias_en:'',horas:'',horas_en:''}); cambio(); pintarHorario(); };
   document.querySelectorAll('[data-av]').forEach(t=>t.oninput=()=>{ D.aviso[t.dataset.av]=t.value.trim(); cambio(); });
 }
-function pintarResto(){ pintarTextos(); pintarContacto(); pintarHorario(); pintarFotos(); pintarEstudio(); pintarFlash(); }
+function pintarRegalo(){
+  D.tarjetas=D.tarjetas||[];
+  const t=(x,i)=>`<div style="border-top:1px solid var(--line);margin-top:.9rem;padding-top:.3rem"><div class="grid2">
+      <div><label>Nombre</label><input data-gi="${i}" data-gk="nombre" value="${esc(x.nombre)}" placeholder="Tarjeta 50 €"></div>
+      <div><label>Precio (sale grande en la tarjeta)</label><input data-gi="${i}" data-gk="precio" value="${esc(x.precio)}" placeholder="50 €"></div></div>
+      <label>Descripción (opcional)</label><input data-gi="${i}" data-gk="texto" value="${esc(x.texto)}" placeholder="Para un tatuaje pequeño o un flash.">
+      <div class="row" style="align-items:center;margin-top:.5rem">${x.foto?`<img src="/${esc(x.foto)}" alt="" style="width:96px;height:60px;object-fit:cover;border-radius:8px">`:''}
+        <label class="btn light small upload">${x.foto?'Cambiar foto':'+ Foto de la tarjeta (opcional)'}<input type="file" data-gf="${i}" accept="image/jpeg,image/png,image/webp" hidden></label>${x.foto?`<button class="btn light small" data-gfq="${i}">Quitar foto</button>`:''}
+        <button class="btn light small" data-gmv2="${i}" data-d="-1">↑</button><button class="btn light small" data-gmv2="${i}" data-d="1">↓</button><button class="btn light small danger" data-gdel2="${i}">Quitar tarjeta</button></div></div>`;
+  $('regaloCard').innerHTML=`<h2>Tarjetas regalo</h2><p class="hint" style="margin:0">Las tarjetas que salen en la web. Al elegir una, el cliente os escribe por WhatsApp con el pedido ya escrito. Si no subes foto, se dibuja una tarjeta con el precio. Si quitas todas, el apartado no sale. Los títulos se cambian en Textos → Tarjetas regalo.</p>${D.tarjetas.map(t).join('')}
+    <div class="row"><button class="btn light small" id="bRegNueva">+ Añadir tarjeta</button></div>`;
+  document.querySelectorAll('[data-gk]').forEach(i=>i.oninput=()=>{ D.tarjetas[+i.dataset.gi][i.dataset.gk]=i.value; cambio(); });
+  document.querySelectorAll('[data-gmv2]').forEach(b=>b.onclick=()=>{ mover(D.tarjetas,+b.dataset.gmv2,+b.dataset.d); cambio(); pintarRegalo(); });
+  document.querySelectorAll('[data-gdel2]').forEach(b=>b.onclick=()=>{ D.tarjetas.splice(+b.dataset.gdel2,1); cambio(); pintarRegalo(); });
+  document.querySelectorAll('[data-gfq]').forEach(b=>b.onclick=()=>{ D.tarjetas[+b.dataset.gfq].foto=''; cambio(); pintarRegalo(); });
+  document.querySelectorAll('[data-gf]').forEach(inp=>inp.onchange=async e=>{ const f=e.target.files[0]; if(!f) return; estado('Subiendo foto…');
+    try{ const r=await api('foto',{method:'POST',body:JSON.stringify({nombre:'tarjeta.jpg',base64:await reducir(f)})}); D.tarjetas[+inp.dataset.gf].foto=r.ruta; cambio(); pintarRegalo(); estado('Foto subida. Pulsa «Guardar cambios» para que salga en la web.'); } catch(err){ estado(err.message,'err'); } });
+  $('bRegNueva').onclick=()=>{ D.tarjetas.push({nombre:'',precio:'',texto:'',foto:''}); cambio(); pintarRegalo(); };
+}
+function pintarResto(){ pintarTextos(); pintarContacto(); pintarHorario(); pintarFotos(); pintarEstudio(); pintarFlash(); pintarRegalo(); }
 function mover(arr,i,d){ const j=i+d; if(j<0||j>=arr.length) return false; [arr[i],arr[j]]=[arr[j],arr[i]]; return true; }
 $('bNuevo').onclick=()=>{ D.artistas.push({nombre:'',etiqueta:'',etiqueta_en:'',estilo:'',estilo_en:'',instagram:'',portada:'',trabajos:[]}); abierto=D.artistas.length-1; cambio(); pintar(); document.querySelector('#lista .art:last-child input').focus(); };
 

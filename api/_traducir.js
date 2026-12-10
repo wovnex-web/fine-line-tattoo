@@ -57,6 +57,13 @@ async function traducir(datos, viejo) {
     pedir(h.dias, v.dias, h.dias_en, x => { h.dias_en = x; });
     pedir(h.horas, v.horas, h.horas_en, x => { h.horas_en = x; });
   });
+  const tjv = viejo.tarjetas || [];
+  (datos.tarjetas || []).forEach((t, i) => {
+    const v = tjv.find(x => x.nombre === t.nombre) || tjv[i] || {};
+    pedir(t.nombre, v.nombre, t.nombre_en, x => { t.nombre_en = x; });
+    pedir(t.precio, v.precio, t.precio_en, x => { t.precio_en = x; });
+    pedir(t.texto, v.texto, t.texto_en, x => { t.texto_en = x; });
+  });
   if (datos.aviso) pedir(datos.aviso.es, (viejo.aviso || {}).es, datos.aviso.en, x => { datos.aviso.en = x; });
   if (datos.cinta && Array.isArray(datos.cinta.es)) {
     const antes = JSON.stringify((viejo.cinta || {}).es || []);

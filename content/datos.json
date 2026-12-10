@@ -522,16 +522,16 @@
   ],
   "horario": [
     {
-      "dias": "Lunes a viernes",
-      "dias_en": "Monday to Friday",
+      "dias": "Lunes a jueves",
+      "dias_en": "Monday to Thursday",
       "horas": "11:00 – 20:00",
-      "horas_en": ""
+      "horas_en": "11:00 – 20:00"
     },
     {
       "dias": "Sábado",
       "dias_en": "Saturday",
       "horas": "11:00 – 18:00",
-      "horas_en": ""
+      "horas_en": "11:00 – 18:00"
     },
     {
       "dias": "Domingo",

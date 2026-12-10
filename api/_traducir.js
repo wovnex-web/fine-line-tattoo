@@ -10,8 +10,10 @@ function protegerCon(nombres) {
   const re = lista.length ? new RegExp('(?<![\\p{L}\\p{N}])(' + lista.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![\\p{L}\\p{N}])', 'giu') : null;
   return texto => {
     const guardadas = [];
-    const t = re ? String(texto).replace(re, m => { guardadas.push(m); return `ZQX${guardadas.length - 1}`; }) : String(texto);
-    return { t, volver: s => s.replace(/ZQX\s?(\d+)/g, (_, n) => guardadas[+n] ?? '') };
+    // enlaces [texto](#seccion): el destino no se toca, el texto sí se traduce
+    let t = String(texto).replace(/\]\((#[\w-]+|https?:\/\/[^)\s]+)\)/g, m => { guardadas.push(m.slice(1)); return `] ZQX${guardadas.length - 1}`; });
+    if (re) t = t.replace(re, m => { guardadas.push(m); return `ZQX${guardadas.length - 1}`; });
+    return { t, volver: s => s.replace(/ZQX\s?(\d+)/g, (_, n) => guardadas[+n] ?? '').replace(/\]\s+\(/g, '](') };
   };
 }
 
@@ -56,6 +58,12 @@ async function traducir(datos, viejo) {
     const v = hv.find(x => x.dias === h.dias) || hv[i] || {};
     pedir(h.dias, v.dias, h.dias_en, x => { h.dias_en = x; });
     pedir(h.horas, v.horas, h.horas_en, x => { h.horas_en = x; });
+  });
+  const fqv = viejo.faq || [];
+  (datos.faq || []).forEach((q, i) => {
+    const v = fqv.find(x => x.p === q.p) || fqv[i] || {};
+    pedir(q.p, v.p, q.p_en, x => { q.p_en = x; });
+    pedir(q.r, v.r, q.r_en, x => { q.r_en = x; });
   });
   const tjv = viejo.tarjetas || [];
   (datos.tarjetas || []).forEach((t, i) => {

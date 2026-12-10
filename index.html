@@ -200,6 +200,16 @@ header.solid{background:rgba(246,242,236,.92);backdrop-filter:blur(10px);border-
 .sizeref b{color:var(--paper);font-weight:500}
 
 /* care */
+#faq .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:4rem;align-items:start}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.25rem 0;font-family:"Cormorant Garamond",serif;font-size:1.35rem;font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:Inter,sans-serif;font-weight:300;font-size:1.4rem;color:var(--accent);transition:.25s;flex:none}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.faq details p{margin:0 0 1.3rem;color:var(--soft);line-height:1.7;max-width:60ch}
+@media(max-width:860px){#faq .wrap{grid-template-columns:1fr;gap:1.5rem}}
 .care{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:2.5rem}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:1.6rem 1.4rem}
 .card .n{font-family:"Cormorant Garamond",serif;font-size:2.4rem;color:var(--accent);line-height:1}
@@ -524,6 +534,17 @@ footer .credit a{color:var(--soft)}
   </div>
 </section>
 
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow" data-i="q0">Dudas</div>
+      <h2 data-i="q1">Preguntas <em>frecuentes</em></h2>
+      <p class="lead" data-i="q2">Si no encuentras tu respuesta, escríbenos y te contestamos.</p>
+    </div>
+    <div class="faq reveal" id="faqList"></div>
+  </div>
+</section>
+
 <section id="contacto" style="padding-top:0">
   <div class="wrap contact">
     <div class="info reveal">
@@ -637,8 +658,18 @@ document.querySelectorAll('.reveal').forEach(el=>{ const r=el.getBoundingClientR
 const fl=document.getElementById('float'), rs=document.getElementById('reserva');
 new IntersectionObserver(es=>es.forEach(e=>fl.classList.toggle('hide',e.isIntersecting)),{threshold:.05}).observe(rs);
 
-// ---------- tarjetas regalo -> WhatsApp ----------
+// ---------- preguntas frecuentes ----------
 let LANG='es';
+const FQ=(DATA.faq||[]).filter(f=>f&&f.p);
+function pintarFaq(){
+  const g=document.getElementById('faqList'); if(!g) return; const en=LANG==='en';
+  const abiertas=[...g.querySelectorAll('details')].map(d=>d.open);
+  const f=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/\[([^\]]+)\]\((#[\w-]+|https?:\/\/[^)\s]+)\)/g,(m,t,u)=>`<a href="${u}"${u[0]==='#'?'':' target="_blank" rel="noopener"'}>${t}</a>`).replace(/\n/g,'<br>');
+  g.innerHTML=FQ.map((q,i)=>`<details${abiertas[i]?' open':''}><summary>${f((en&&q.p_en)||q.p)}</summary><p>${f((en&&q.r_en)||q.r)}</p></details>`).join('');
+}
+if(!FQ.length) document.getElementById('faq').remove(); else pintarFaq();
+
+// ---------- tarjetas regalo -> WhatsApp ----------
 const TJ=(DATA.tarjetas||[]).filter(t=>t&&(t.nombre||t.precio));
 let gSel=null;
 function pintarTarjetas(){
@@ -712,7 +743,7 @@ a0:'The team',a1:'Our artists, <em>each with their own style</em>',a2:'Every art
 t0:'Founder',r1:'Delicate fine line, lettering and minimal pieces',r2:'Botanical, micro realism and fine line',r3:'Fine line, minimal and red ink',r4:'Black &amp; grey realism and large pieces',
 g0:'Portfolio',g1:'Recent <em>work</em>',f0:'All',
 w0:'Walk-ins &amp; flash',w1:'Fancy a tattoo <em>today?</em>',w2:'Small pieces need no appointment: drop by the studio and, if there\'s a slot, we\'ll tattoo you on the spot. Pick one of our flash designs or bring your idea.',
-p1:'Flash available',p1b:'One-off Valencia, Fallas and seasonal designs. Once tattooed, never repeated.',p2:'Custom design',p2b:'For custom pieces, tell us your idea and we\'ll draw it with you.',p3:'Gift cards',p3b:'Give a tattoo: gift cards available at the studio.',gr0:'Gift cards',gr1:'Give <em>a tattoo</em>',gr2:'Choose the card, tell us whether you\'ll pick it up at the studio or want it made to order, and WhatsApp will open with your order already written.',gl1:'Your name',gl2:'How would you like it?',gm1:'I\'ll pick it up at the studio',gm2:'Made to order',gsb:'Order on WhatsApp',w3:'Book an appointment',fx0:'Flash available',fx1:'Ready-to-tattoo designs. Once one is tattooed, it\'s gone: never repeated.',
+p1:'Flash available',p1b:'One-off Valencia, Fallas and seasonal designs. Once tattooed, never repeated.',p2:'Custom design',p2b:'For custom pieces, tell us your idea and we\'ll draw it with you.',p3:'Gift cards',p3b:'Give a tattoo: gift cards available at the studio.',q0:'FAQ',q1:'Frequently asked <em>questions</em>',q2:'If you can\'t find your answer, message us and we\'ll get back to you.',gr0:'Gift cards',gr1:'Give <em>a tattoo</em>',gr2:'Choose the card, tell us whether you\'ll pick it up at the studio or want it made to order, and WhatsApp will open with your order already written.',gl1:'Your name',gl2:'How would you like it?',gm1:'I\'ll pick it up at the studio',gm2:'Made to order',gsb:'Order on WhatsApp',w3:'Book an appointment',fx0:'Flash available',fx1:'Ready-to-tattoo designs. Once one is tattooed, it\'s gone: never repeated.',
 r0:'Booking',rq1:'Tell us your idea <em>in one minute</em>',rq2:'Fill in what you know, tap the button and WhatsApp will open with your message already written. Just attach your reference photos and send it.',
 l1:'What\'s your name?',e1:'Tell us your name so we can reply.',l2:'What would you like to get?',e2:'Tell us, even in two words.',l3:'Approximate size',l4:'Body placement',l5:'Who with?',l6:'When?',opt:'optional',opt2:'optional',
 s1:'Coin',s2:'Pinky',s3:'Card',s4:'€5 note',s5:'Pen',s6:'Page width',s7:'Foot sole',s8:'A4 sheet',s9:'Thigh',s10:'Back',s11:'Not sure',s11b:'Advise me',
@@ -728,7 +759,7 @@ const ES={}; document.querySelectorAll('[data-i]').forEach(e=>ES[e.dataset.i]=e.
 const fmtT=t=>escT(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/\n/g,'<br>');
 for(const k in (DATA.textos||{})){ const v=DATA.textos[k]; if(!v||!v.es) continue; ES[k]=fmtT(v.es); EN[k]=fmtT(v.en||v.es); document.querySelectorAll(`[data-i="${k}"]`).forEach(e=>e.innerHTML=ES[k]); }
 const PH={es:{gph1:'Tu nombre',ph1:'Tu nombre',ph2:'Ej.: una rama de olivo fine line con el nombre de mi abuela…'},en:{gph1:'Your name',ph1:'Your name',ph2:'E.g. a fine line olive branch with my grandma\'s name…'}};
-function setLang(l){ LANG=l; document.documentElement.lang=l; pintarTarjetas();
+function setLang(l){ LANG=l; document.documentElement.lang=l; pintarTarjetas(); pintarFaq();
   document.querySelectorAll('[data-i]').forEach(e=>{ const v=l==='en'?EN[e.dataset.i]:ES[e.dataset.i]; if(v!==undefined) e.innerHTML=v; });
   document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=PH[l][e.dataset.ph]);
   document.querySelectorAll('[data-es]').forEach(e=>e.textContent=l==='en'?e.dataset.en:e.dataset.es);

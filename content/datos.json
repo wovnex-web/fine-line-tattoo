@@ -485,6 +485,18 @@
     "gsb": {
       "es": "Pedir por WhatsApp",
       "en": "Order on WhatsApp"
+    },
+    "q0": {
+      "es": "Dudas",
+      "en": "FAQ"
+    },
+    "q1": {
+      "es": "Preguntas *frecuentes*",
+      "en": "Frequently asked *questions*"
+    },
+    "q2": {
+      "es": "Si no encuentras tu respuesta, escríbenos y te contestamos.",
+      "en": "If you can't find your answer, message us and we'll get back to you."
     }
   },
   "artistas": [
@@ -625,6 +637,38 @@
       "texto": "Elige el importe que quieras regalar.",
       "texto_en": "Choose the amount you'd like to give.",
       "foto": ""
+    }
+  ],
+  "faq": [
+    {
+      "p": "¿Cuánto cuesta un tatuaje?",
+      "r": "Depende del tamaño, la zona y el detalle del diseño. Cuéntanos tu idea en el [formulario de reserva](#reserva) y te damos presupuesto sin compromiso.",
+      "p_en": "How much does a tattoo cost?",
+      "r_en": "It depends on the size, placement and detail of the design. Tell us your idea in the [booking form](#reserva) and we'll give you a free quote."
+    },
+    {
+      "p": "¿Cómo se reserva?",
+      "r": "Mira el apartado [Reserva](#reserva): rellenas el formulario y se abre WhatsApp con tu mensaje ya escrito.",
+      "p_en": "How do I book?",
+      "r_en": "Check the [Booking](#reserva) section: fill in the form and WhatsApp will open with your message already written."
+    },
+    {
+      "p": "¿Hay que dejar señal?",
+      "r": "Sí, para reservar la cita pedimos una señal que se descuenta del precio final.",
+      "p_en": "Do I need to pay a deposit?",
+      "r_en": "Yes, to book the appointment we ask for a deposit, which is taken off the final price."
+    },
+    {
+      "p": "¿Puedo venir sin cita?",
+      "r": "Sí, para piezas pequeñas y flash. Mira el apartado [Walk-ins](#walkin).",
+      "p_en": "Can I come without an appointment?",
+      "r_en": "Yes, for small pieces and flash. Check the [Walk-ins](#walkin) section."
+    },
+    {
+      "p": "¿Cómo cuido mi tatuaje?",
+      "r": "Mira el apartado [Cuidados](#cuidados), y en el estudio te lo explicamos todo.",
+      "p_en": "How do I look after my tattoo?",
+      "r_en": "Check the [Aftercare](#cuidados) section, and we'll explain everything at the studio."
     }
   ]
 }

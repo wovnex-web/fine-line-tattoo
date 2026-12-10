@@ -92,7 +92,7 @@ details.card summary{cursor:pointer;font-weight:600}
       <button class="btn light" id="bNuevo">+ Añadir artista</button>
     </section>
     <section id="tTxt" class="hide">
-      <p class="hint">Todos los textos de la web, en español y en inglés. Truco: lo que pongas entre *asteriscos* sale en cursiva de color, y entre **dos asteriscos** en negrita.</p>
+      <p class="hint">Todos los textos de la web. Escríbelos en español: la versión en inglés se traduce sola al guardar. Truco: lo que pongas entre *asteriscos* sale en cursiva de color, y entre **dos asteriscos** en negrita.</p>
       <div id="textos"></div>
     </section>
     <section id="tCon" class="hide"><div class="card" id="horarioCard"></div><div class="card" id="contacto"></div></section>
@@ -102,7 +102,7 @@ details.card summary{cursor:pointer;font-weight:600}
         <div class="row"><label class="btn light small upload">+ Subir diseños<input type="file" id="fFlash" accept="image/jpeg,image/png,image/webp" multiple hidden></label></div></div>
       <div class="card"><h2>Fotos de la web</h2><p class="hint" style="margin:0">Las fotos de la portada y de la sección de walk-ins. Las de los artistas se cambian en «Artistas y trabajos».</p><div class="fotoweb" id="fotoweb"></div></div>
       <div class="card"><h2>Cinta de estilos</h2><p class="hint" style="margin:0">Las palabras que pasan en movimiento debajo de la portada. Una por línea.</p>
-        <div class="tx2"><div><small>Español</small><textarea id="cintaEs" rows="8"></textarea></div><div><small>Inglés</small><textarea id="cintaEn" rows="8"></textarea></div></div></div>
+        <textarea id="cintaEs" rows="8" style="margin-top:.5rem;max-width:340px"></textarea></div>
     </section>
   </main>
   <div class="bar"><div class="in"><div class="estado" id="estado">Sin cambios</div><button class="btn" id="bGuardar">Guardar cambios</button></div></div>
@@ -134,8 +134,7 @@ function pintar(){
     return `<div class="art"><div class="head" data-open="${i}">${portada?`<img src="/${esc(portada)}" alt="">`:'<img alt="">'}<div class="t"><b>${esc(a.nombre)||'Artista sin nombre'}</b><small>${esc(a.estilo)} · ${(a.trabajos||[]).length} trabajos</small></div><span>${abierto===i?'▲':'▼'}</span></div>
     ${abierto===i?`<div class="body">
       <div class="grid2">${campo(i,'nombre','Nombre')}${campo(i,'instagram','Instagram (sin @)')}</div>
-      <div class="grid2">${campo(i,'estilo','Estilo')}${campo(i,'estilo_en','Estilo en inglés (opcional)')}</div>
-      <div class="grid2">${campo(i,'etiqueta','Etiqueta (opcional)','Ej.: Fundadora')}${campo(i,'etiqueta_en','Etiqueta en inglés (opcional)','Ej.: Founder')}</div>
+      <div class="grid2">${campo(i,'estilo','Estilo')}${campo(i,'etiqueta','Etiqueta (opcional)','Ej.: Fundadora')}</div>
       <div class="sec">Trabajos</div><p class="hint" style="margin:0">La marcada como «Portada» es la foto de su ficha. Usa las flechas para ordenar.</p>
       <div class="fotos">${(a.trabajos||[]).map((f,j)=>`<div class="foto"><img src="/${esc(f)}" alt="" loading="lazy">${f===portada?'<span class="tag">Portada</span>':''}
         <div class="ctrls"><span><button data-mv="${j}" data-d="-1">←</button> <button data-mv="${j}" data-d="1">→</button></span><span>${f!==portada?`<button data-port="${j}">Portada</button> `:''}<button data-del="${j}">✕</button></span></div></div>`).join('')}</div>
@@ -173,8 +172,8 @@ const GRUPOS=[
  ['Tamaños y zonas del formulario',{s1:'3 cm',s2:'5 cm',s3:'7 cm',s4:'10 cm',s5:'15 cm',s6:'20 cm',s7:'25 cm',s8:'30 cm',s9:'40 cm',s10:'50+ cm',s11:'«No lo sé»',s11b:'Debajo de «No lo sé»',z1:'Zona 1',z2:'Zona 2',z3:'Zona 3',z4:'Zona 4',z5:'Zona 5',z6:'Zona 6',z7:'Zona 7',z8:'Zona 8',z9:'Zona 9',z10:'Zona 10',z11:'Zona 11',z12:'Zona 12'}]];
 function pintarTextos(){
   D.textos=D.textos||{}; const usados=new Set();
-  const campo=(k,l)=>{ usados.add(k); const v=D.textos[k]||{es:'',en:''}; const filas=Math.max(1,Math.ceil(Math.max((v.es||'').length,(v.en||'').length)/55));
-    return `<div style="margin-top:.8rem"><label style="margin:0 0 .2rem">${esc(l)}</label><div class="tx2"><div><small>Español</small><textarea rows="${filas}" data-tk="${k}" data-tl="es">${esc(v.es)}</textarea></div><div><small>Inglés</small><textarea rows="${filas}" data-tk="${k}" data-tl="en">${esc(v.en)}</textarea></div></div></div>`; };
+  const campo=(k,l)=>{ usados.add(k); const v=D.textos[k]||{es:'',en:''}; const filas=Math.max(1,Math.ceil((v.es||'').length/90));
+    return `<div style="margin-top:.8rem"><label style="margin:0 0 .2rem">${esc(l)}</label><textarea rows="${filas}" data-tk="${k}" data-tl="es">${esc(v.es)}</textarea></div>`; };
   let h=GRUPOS.map(([t,ks],i)=>`<details class="card"${i===1?' open':''}><summary>${esc(t)}</summary>${Object.entries(ks).filter(([k])=>D.textos[k]).map(([k,l])=>campo(k,l)).join('')}</details>`).join('');
   const resto=Object.keys(D.textos).filter(k=>!usados.has(k)&&k!=='credit');
   if(resto.length) h+=`<details class="card"><summary>Otros textos</summary>${resto.map(k=>campo(k,'Texto')).join('')}</details>`;
@@ -199,10 +198,9 @@ function pintarFotos(){
   document.querySelectorAll('[data-fk]').forEach(inp=>inp.onchange=async e=>{ const f=e.target.files[0]; e.target.value=''; if(!f) return;
     estado('Subiendo foto…'); try{ const r=await api('foto',{method:'POST',body:JSON.stringify({nombre:inp.dataset.fk+'.jpg',base64:await reducir(f)})}); D.fotos[inp.dataset.fk]=r.ruta; pintarFotos(); cambio(); estado('Foto subida. Pulsa «Guardar cambios» para que salga en la web.'); } catch(err){ estado(err.message,'err'); } });
   D.cinta=D.cinta||{es:[],en:[]};
-  $('cintaEs').value=(D.cinta.es||[]).join('\n'); $('cintaEn').value=(D.cinta.en||[]).join('\n');
+  $('cintaEs').value=(D.cinta.es||[]).join('\n');
   const lista=v=>v.split('\n').map(x=>x.trim()).filter(Boolean);
   $('cintaEs').oninput=()=>{ D.cinta.es=lista($('cintaEs').value); cambio(); };
-  $('cintaEn').oninput=()=>{ D.cinta.en=lista($('cintaEn').value); cambio(); };
 }
 function pintarFlash(){
   D.flash=D.flash||[];
@@ -220,13 +218,12 @@ function pintarHorario(){
   const fila=(h,i)=>`<div style="border-top:1px solid var(--line);margin-top:.9rem;padding-top:.3rem"><div class="grid2">
       <div><label>Días</label><input data-hi="${i}" data-hk="dias" value="${esc(h.dias)}" placeholder="Lunes a viernes"></div>
       <div><label>Horas</label><input data-hi="${i}" data-hk="horas" value="${esc(h.horas)}" placeholder="11:00 – 20:00 / Cerrado"></div>
-      <div><label>Días en inglés (opcional)</label><input data-hi="${i}" data-hk="dias_en" value="${esc(h.dias_en)}" placeholder="Monday to Friday"></div>
-      <div><label>Horas en inglés (opcional)</label><input data-hi="${i}" data-hk="horas_en" value="${esc(h.horas_en)}" placeholder="Closed"></div></div>
+</div>
       <div class="row" style="margin-top:.5rem"><button class="btn light small" data-hmv="${i}" data-d="-1">↑</button><button class="btn light small" data-hmv="${i}" data-d="1">↓</button><button class="btn light small danger" data-hdel="${i}">Quitar fila</button></div></div>`;
   $('horarioCard').innerHTML=`<h2>Horario</h2><p class="hint" style="margin:0">Sale en la sección de contacto. Si no hay ninguna fila, no se muestra.</p>${D.horario.map(fila).join('')}
     <div class="row"><button class="btn light small" id="bHorNueva">+ Añadir fila</button></div>
     <div class="sec">Aviso (festivos, cierres, cambios)</div><p class="hint" style="margin:0">Opcional. Sale destacado debajo del horario. Déjalo vacío para quitarlo.</p>
-    <div class="tx2"><div><small>Español</small><textarea data-av="es" rows="2" placeholder="Ej.: El 24 y 25 de diciembre cerramos">${esc(D.aviso.es)}</textarea></div><div><small>Inglés</small><textarea data-av="en" rows="2" placeholder="E.g. Closed on 24 and 25 December">${esc(D.aviso.en)}</textarea></div></div>`;
+    <textarea data-av="es" rows="2" placeholder="Ej.: El 24 y 25 de diciembre cerramos" style="margin-top:.4rem">${esc(D.aviso.es)}</textarea>`;
   document.querySelectorAll('[data-hk]').forEach(i=>i.oninput=()=>{ D.horario[+i.dataset.hi][i.dataset.hk]=i.value; cambio(); });
   document.querySelectorAll('[data-hmv]').forEach(b=>b.onclick=()=>{ mover(D.horario,+b.dataset.hmv,+b.dataset.d); cambio(); pintarHorario(); });
   document.querySelectorAll('[data-hdel]').forEach(b=>b.onclick=()=>{ D.horario.splice(+b.dataset.hdel,1); cambio(); pintarHorario(); });
@@ -251,8 +248,8 @@ async function subir(e){
 $('bGuardar').onclick=async()=>{
   const sinNombre=D.artistas.findIndex(a=>!a.nombre.trim());
   if(sinNombre>=0){ abierto=sinNombre; pintar(); estado('Falta el nombre de un artista','err'); return; }
-  $('bGuardar').disabled=true; estado('Guardando…');
-  try{ const r=await api('datos',{method:'POST',body:JSON.stringify({datos:D})}); sucio=false;
+  $('bGuardar').disabled=true; estado('Guardando y traduciendo al inglés…');
+  try{ const r=await api('datos',{method:'POST',body:JSON.stringify({datos:D})}); sucio=false; if(r.datos) D=r.datos;
     estado(r.publicado?'Guardado. La web se actualiza en un minuto.':'Guardado. Recarga la web para verlo.','ok'); pintar(); }
   catch(err){ if(err.status===401){ alert('La sesión ha caducado. Vuelve a entrar.'); location.reload(); } else estado(err.message,'err'); }
   $('bGuardar').disabled=false;

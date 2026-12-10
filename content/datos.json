@@ -684,7 +684,7 @@
     "titulo_en": "TEST DISCOUNT",
     "texto": "30% de descuento en todo",
     "texto_en": "30% off everything",
-    "boton": "Pedir cita",
-    "boton_en": "Book now"
+    "boton": "Pedir no",
+    "boton_en": "ask no"
   }
 }

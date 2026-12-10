@@ -85,7 +85,7 @@ details.card summary{cursor:pointer;font-weight:600}
 <div class="hide" id="vEditor">
   <div class="top"><div class="in"><span class="logo">Fine Line</span><a href="/" target="_blank">Ver la web ↗</a><button class="btn light small" id="bSalir">Salir</button></div></div>
   <main>
-    <div class="tabs" id="tabs"><button data-t="tArt" class="on">Artistas y trabajos</button><button data-t="tTxt">Textos</button><button data-t="tCon">Contacto</button><button data-t="tFot">Fotos de la web</button></div>
+    <div class="tabs" id="tabs"><button data-t="tArt" class="on">Artistas y trabajos</button><button data-t="tTxt">Textos</button><button data-t="tCon">Contacto</button><button data-t="tFot">Fotos y flash</button></div>
     <section id="tArt">
       <p class="hint">Pulsa en un artista para editarlo. Cuando termines, pulsa «Guardar cambios» abajo.</p>
       <div id="lista"></div>
@@ -97,6 +97,9 @@ details.card summary{cursor:pointer;font-weight:600}
     </section>
     <section id="tCon" class="hide"><div class="card" id="contacto"></div></section>
     <section id="tFot" class="hide">
+      <div class="card"><h2>Flash disponibles</h2><p class="hint" style="margin:0">Los diseños que salen en la sección de walk-ins. Sube los que tengas y bórralos con ✕ cuando se tatúen. Si no hay ninguno, el apartado no sale en la web.</p>
+        <div class="fotos" id="flashLista"></div>
+        <div class="row"><label class="btn light small upload">+ Subir diseños<input type="file" id="fFlash" accept="image/jpeg,image/png,image/webp" multiple hidden></label></div></div>
       <div class="card"><h2>Fotos de la web</h2><p class="hint" style="margin:0">Las fotos de la portada y de la sección de walk-ins. Las de los artistas se cambian en «Artistas y trabajos».</p><div class="fotoweb" id="fotoweb"></div></div>
       <div class="card"><h2>Cinta de estilos</h2><p class="hint" style="margin:0">Las palabras que pasan en movimiento debajo de la portada. Una por línea.</p>
         <div class="tx2"><div><small>Español</small><textarea id="cintaEs" rows="8"></textarea></div><div><small>Inglés</small><textarea id="cintaEn" rows="8"></textarea></div></div></div>
@@ -162,7 +165,7 @@ const GRUPOS=[
  ['Portada',{h0:'Texto pequeño de arriba',h2:'Título (al lado de «Fine line»)',h3:'Texto de presentación',h4:'Botón 1',h5:'Botón 2',b2:'Debajo del nº de artistas',b1:'Debajo de los seguidores',b3:'Debajo de «Walk-in»',rt:'Reseñas (debajo de la nota)'}],
  ['Artistas',{a0:'Texto pequeño',a1:'Título',a2:'Texto',mo:'Enlace de cada artista'}],
  ['Trabajos',{g0:'Texto pequeño',g1:'Título',f0:'Filtro «Todos»'}],
- ['Walk-ins',{w0:'Texto pequeño',w1:'Título',w2:'Texto',p1:'Punto 1: título',p1b:'Punto 1: texto',p2:'Punto 2: título',p2b:'Punto 2: texto',p3:'Punto 3: título',p3b:'Punto 3: texto',w3:'Botón'}],
+ ['Walk-ins',{w0:'Texto pequeño',w1:'Título',w2:'Texto',p1:'Punto 1: título',p1b:'Punto 1: texto',p2:'Punto 2: título',p2b:'Punto 2: texto',p3:'Punto 3: título',p3b:'Punto 3: texto',fx0:'Flash: título',fx1:'Flash: texto',w3:'Botón'}],
  ['Cuidados',{c0:'Texto pequeño',c1:'Título',c2:'Texto',k1:'Consejo 1: título',k1b:'Consejo 1: texto',k2:'Consejo 2: título',k2b:'Consejo 2: texto',k3:'Consejo 3: título',k3b:'Consejo 3: texto',k4:'Consejo 4: título',k4b:'Consejo 4: texto'}],
  ['Reseñas',{v1:'Título',v2:'Texto',v3:'Botón'}],
  ['Contacto',{o0:'Texto pequeño',o1:'Título',o2:'«Dirección»',o3:'Botón'}],
@@ -201,7 +204,18 @@ function pintarFotos(){
   $('cintaEs').oninput=()=>{ D.cinta.es=lista($('cintaEs').value); cambio(); };
   $('cintaEn').oninput=()=>{ D.cinta.en=lista($('cintaEn').value); cambio(); };
 }
-function pintarResto(){ pintarTextos(); pintarContacto(); pintarFotos(); }
+function pintarFlash(){
+  D.flash=D.flash||[];
+  $('flashLista').innerHTML=D.flash.map((f,j)=>`<div class="foto"><img src="/${esc(f)}" alt="" loading="lazy"><div class="ctrls"><span><button data-fmv="${j}" data-d="-1">←</button> <button data-fmv="${j}" data-d="1">→</button></span><button data-fdel="${j}">✕</button></div></div>`).join('')||'<p class="hint" style="margin:.6rem 0 0">Todavía no hay diseños.</p>';
+  document.querySelectorAll('[data-fmv]').forEach(b=>b.onclick=()=>{ mover(D.flash,+b.dataset.fmv,+b.dataset.d); cambio(); pintarFlash(); });
+  document.querySelectorAll('[data-fdel]').forEach(b=>b.onclick=()=>{ D.flash.splice(+b.dataset.fdel,1); cambio(); pintarFlash(); });
+}
+$('fFlash').onchange=async e=>{ const files=[...e.target.files]; e.target.value='';
+  for(const [n,f] of files.entries()){ estado(`Subiendo diseño ${n+1} de ${files.length}…`);
+    try{ const r=await api('foto',{method:'POST',body:JSON.stringify({nombre:'flash.jpg',base64:await reducir(f)})}); D.flash.push(r.ruta); pintarFlash(); }
+    catch(err){ estado(err.message,'err'); return; } }
+  cambio(); estado('Diseños subidos. Pulsa «Guardar cambios» para que salgan en la web.'); };
+function pintarResto(){ pintarTextos(); pintarContacto(); pintarFotos(); pintarFlash(); }
 function mover(arr,i,d){ const j=i+d; if(j<0||j>=arr.length) return false; [arr[i],arr[j]]=[arr[j],arr[i]]; return true; }
 $('bNuevo').onclick=()=>{ D.artistas.push({nombre:'',etiqueta:'',etiqueta_en:'',estilo:'',estilo_en:'',instagram:'',portada:'',trabajos:[]}); abierto=D.artistas.length-1; cambio(); pintar(); document.querySelector('#lista .art:last-child input').focus(); };
 

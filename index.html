@@ -124,6 +124,11 @@ header.solid{background:rgba(246,242,236,.92);backdrop-filter:blur(10px);border-
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .duo img{border-radius:6px;aspect-ratio:4/5;object-fit:cover;width:100%}
 .duo img:nth-child(2){margin-top:3rem}
+.flash{margin-top:4.5rem}
+.flash .lead{margin:.4rem 0 1.4rem}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem}
+.fgrid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;cursor:zoom-in;background:#ebe5dc;transition:transform .3s}
+.fgrid img:hover{transform:scale(1.02)}
 .points{list-style:none;margin:1.8rem 0 2rem;display:grid;gap:1rem}
 .points li{display:flex;gap:1rem;align-items:flex-start;color:var(--soft)}
 .points li b{color:var(--ink);font-weight:500;display:block}
@@ -349,6 +354,11 @@ footer .credit a{color:var(--soft)}
       <a class="btn dark" href="#reserva" data-i="w3">Pedir cita</a>
     </div>
   </div>
+  <div class="wrap flash reveal" id="flashBox">
+    <div class="eyebrow" data-i="fx0">Flash disponibles</div>
+    <p class="lead" data-i="fx1">Diseños listos para tatuar. Cuando se tatúa uno, desaparece: no se repite.</p>
+    <div class="fgrid" id="fgrid"></div>
+  </div>
 </section>
 
 <section id="reserva">
@@ -532,12 +542,19 @@ document.querySelectorAll('.artist').forEach(c=>c.addEventListener('click',e=>{ 
 // lightbox
 const lb=document.getElementById('lb'), lbi=lb.querySelector('img'), lbc=lb.querySelector('.cap'); let idx=0;
 const vis=()=>items.map((it,k)=>k).filter(k=>cur==='all'||items[k].a===cur);
-function openLb(k){ idx=k; lbi.src=items[k].src; lbc.textContent=NAMES[items[k].a]; lb.classList.add('on'); }
-function step(d){ const v=vis(); let p=v.indexOf(idx)+d; p=(p+v.length)%v.length; openLb(v[p]); }
+let fIdx=-1;
+function openLb(k){ fIdx=-1; idx=k; lbi.src=items[k].src; lbc.textContent=NAMES[items[k].a]; lb.classList.add('on'); }
+function step(d){ if(fIdx>=0){ fIdx=(fIdx+d+FL.length)%FL.length; lbi.src=FL[fIdx]; return; } const v=vis(); let p=v.indexOf(idx)+d; p=(p+v.length)%v.length; openLb(v[p]); }
 lb.querySelector('.x').onclick=()=>lb.classList.remove('on');
 lb.querySelector('.p').onclick=e=>{e.stopPropagation();step(-1)}; lb.querySelector('.n').onclick=e=>{e.stopPropagation();step(1)};
 lb.onclick=e=>{ if(e.target===lb) lb.classList.remove('on'); };
 document.addEventListener('keydown',e=>{ if(!lb.classList.contains('on')) return; if(e.key==='Escape') lb.classList.remove('on'); if(e.key==='ArrowRight') step(1); if(e.key==='ArrowLeft') step(-1); });
+// flash disponibles (se editan desde el panel)
+const FL=(DATA.flash||[]).filter(Boolean);
+if(FL.length){ const g=document.getElementById('fgrid');
+  g.innerHTML=FL.map((src,k)=>`<img src="${String(src).replace(/"/g,'&quot;')}" data-fl="${k}" alt="Diseño flash disponible" loading="lazy">`).join('');
+  g.querySelectorAll('img').forEach(im=>im.onclick=()=>{ fIdx=+im.dataset.fl; lbi.src=FL[fIdx]; lbc.textContent='Flash'; lb.classList.add('on'); });
+} else document.getElementById('flashBox').remove();
 // marquee
 const words=(DATA.cinta&&DATA.cinta.es&&DATA.cinta.es.length)?{es:DATA.cinta.es,en:(DATA.cinta.en&&DATA.cinta.en.length)?DATA.cinta.en:DATA.cinta.es}:{es:['Fine line','Micro realismo','Botánico','Realismo','Lettering','Tinta roja','Walk-ins','Flash'],en:['Fine line','Micro realism','Botanical','Realism','Lettering','Red ink','Walk-ins','Flash']};
 const escT=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -603,7 +620,7 @@ a0:'The team',a1:'Our artists, <em>each with their own style</em>',a2:'Every art
 t0:'Founder',r1:'Delicate fine line, lettering and minimal pieces',r2:'Botanical, micro realism and fine line',r3:'Fine line, minimal and red ink',r4:'Black &amp; grey realism and large pieces',
 g0:'Portfolio',g1:'Recent <em>work</em>',f0:'All',
 w0:'Walk-ins &amp; flash',w1:'Fancy a tattoo <em>today?</em>',w2:'Small pieces need no appointment: drop by the studio and, if there\'s a slot, we\'ll tattoo you on the spot. Pick one of our flash designs or bring your idea.',
-p1:'Flash available',p1b:'One-off Valencia, Fallas and seasonal designs. Once tattooed, never repeated.',p2:'Custom design',p2b:'For custom pieces, tell us your idea and we\'ll draw it with you.',p3:'Gift cards',p3b:'Give a tattoo: gift cards available at the studio.',w3:'Book an appointment',
+p1:'Flash available',p1b:'One-off Valencia, Fallas and seasonal designs. Once tattooed, never repeated.',p2:'Custom design',p2b:'For custom pieces, tell us your idea and we\'ll draw it with you.',p3:'Gift cards',p3b:'Give a tattoo: gift cards available at the studio.',w3:'Book an appointment',fx0:'Flash available',fx1:'Ready-to-tattoo designs. Once one is tattooed, it\'s gone: never repeated.',
 r0:'Booking',rq1:'Tell us your idea <em>in one minute</em>',rq2:'Fill in what you know, tap the button and WhatsApp will open with your message already written. Just attach your reference photos and send it.',
 l1:'What\'s your name?',e1:'Tell us your name so we can reply.',l2:'What would you like to get?',e2:'Tell us, even in two words.',l3:'Approximate size',l4:'Body placement',l5:'Who with?',l6:'When?',opt:'optional',opt2:'optional',
 s1:'Coin',s2:'Pinky',s3:'Card',s4:'€5 note',s5:'Pen',s6:'Page width',s7:'Foot sole',s8:'A4 sheet',s9:'Thigh',s10:'Back',s11:'Not sure',s11b:'Advise me',

@@ -425,6 +425,14 @@
     "fl": {
       "es": "Pedir cita",
       "en": "Book now"
+    },
+    "fx0": {
+      "es": "Flash disponibles",
+      "en": "Flash available"
+    },
+    "fx1": {
+      "es": "Diseños listos para tatuar. Cuando se tatúa uno, desaparece: no se repite.",
+      "en": "Ready-to-tattoo designs. Once one is tattooed, it's gone: never repeated."
     }
   },
   "artistas": [
@@ -504,5 +512,8 @@
         "img/art/juanopla-08.jpg"
       ]
     }
+  ],
+  "flash": [
+    "img/art/flash-fallas.jpg"
   ]
 }

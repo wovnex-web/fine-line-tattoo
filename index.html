@@ -42,7 +42,7 @@ header.solid{background:rgba(246,242,236,.92);backdrop-filter:blur(10px);border-
 .logo{display:flex;flex-direction:column;line-height:.8;text-decoration:none}
 .logo .script{font-size:2.2rem}
 .logo small{font-size:.55rem;letter-spacing:.34em;color:var(--soft);margin-top:.15rem;padding-left:.2rem}
-.links{display:flex;gap:2rem;align-items:center}
+.links{display:flex;gap:1.6rem;align-items:center}
 .links a{text-decoration:none;font-size:.82rem;letter-spacing:.06em;color:var(--soft)}
 .links a:hover{color:var(--ink)}
 .right{display:flex;gap:.8rem;align-items:center}
@@ -91,6 +91,11 @@ header.solid{background:rgba(246,242,236,.92);backdrop-filter:blur(10px);border-
 .artist{background:var(--paper);border:1px solid var(--line);border-radius:6px;overflow:hidden;transition:.3s;cursor:pointer}
 .artist:hover{transform:translateY(-6px);box-shadow:0 25px 50px -30px rgba(40,30,20,.4)}
 .artist .ph{aspect-ratio:4/5;overflow:hidden}
+#estudio .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4rem;align-items:center}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem}
+.sgrid img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;cursor:zoom-in;background:#ebe5dc}
+.sgrid img:nth-child(even){margin-top:2.5rem}
+@media(max-width:860px){#estudio .wrap{grid-template-columns:1fr;gap:2rem}.sgrid img:nth-child(even){margin-top:0}}
 .artist .ph img{width:100%;height:100%;object-fit:cover;transition:.6s}
 .artist:hover .ph img{transform:scale(1.05)}
 .artist .tx{padding:1.2rem 1.3rem 1.4rem}
@@ -266,11 +271,12 @@ footer .credit a{color:var(--soft)}
   <div class="wrap nav">
     <a class="logo" href="#"><span class="script">Fine Line</span><small>TATTOO GALLERY · VALENCIA</small></a>
     <nav class="links" id="links">
-      <a data-n="01" href="#artistas" data-i="n1">Artistas</a>
-      <a data-n="02" href="#trabajos" data-i="n2">Trabajos</a>
-      <a data-n="03" href="#walkin" data-i="n3">Walk-ins</a>
-      <a data-n="04" href="#cuidados" data-i="n4">Cuidados</a>
-      <a data-n="05" href="#contacto" data-i="n5">Contacto</a>
+      <a data-n="01" href="#estudio" data-i="n0">Estudio</a>
+      <a data-n="02" href="#artistas" data-i="n1">Artistas</a>
+      <a data-n="03" href="#trabajos" data-i="n2">Trabajos</a>
+      <a data-n="04" href="#walkin" data-i="n3">Walk-ins</a>
+      <a data-n="05" href="#cuidados" data-i="n4">Cuidados</a>
+      <a data-n="06" href="#contacto" data-i="n5">Contacto</a>
       <div class="mob">
         <a class="btn dark" href="#reserva" data-i="navcta2">Pedir cita</a>
         <p><span data-c="direccion">C/ Profesor Higinio Noja, 4</span> · <span data-c="ciudad">Valencia</span><br><a data-ig href="https://www.instagram.com/finelinetattoogallery_/" target="_blank" rel="noopener">@<span data-c="instagram">finelinetattoogallery_</span></a> · <a data-wa href="https://api.whatsapp.com/send?phone=34611946237" target="_blank" rel="noopener"><span data-c="telefono">611 94 62 37</span></a></p>
@@ -310,6 +316,16 @@ footer .credit a{color:var(--soft)}
 </section>
 
 <div class="marquee"><div class="track" id="track"></div></div>
+<section id="estudio">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow" data-i="st0">El estudio</div>
+      <h2 data-i="st1">Conoce <em>nuestro estudio</em></h2>
+      <p class="lead" data-i="st2">Un espacio tranquilo en Valencia donde cada tatuaje se diseña contigo. Antes de empezar hablamos de tu idea, la dibujamos a tu medida y trabajamos con material desechable y la máxima higiene.</p>
+    </div>
+    <div class="sgrid reveal" id="sgrid"></div>
+  </div>
+</section>
 
 <section id="artistas">
   <div class="wrap">
@@ -529,7 +545,7 @@ pintarHorario('es');
   const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const bi=(tag,cls,es,en)=>es?`<${tag} class="${cls}" data-es="${esc(es)}" data-en="${esc(en||es)}">${esc(es)}</${tag}>`:'';
   document.getElementById('artists').innerHTML=ARTS.map(a=>`<article class="artist reveal" data-go="${esc(a.id)}">
-    <div class="ph"><img src="${esc(a.portada||(a.trabajos||[])[0]||'')}" alt="Trabajo de ${esc(a.nombre)}" loading="lazy"></div>
+    <div class="ph"><img src="${esc(a.foto||a.portada||(a.trabajos||[])[0]||'')}" alt="Trabajo de ${esc(a.nombre)}" loading="lazy"></div>
     <div class="tx">${bi('span','tag',a.etiqueta,a.etiqueta_en)}<h3>${esc(a.nombre)}</h3>${bi('p','role',a.estilo,a.estilo_en)}${a.instagram?`<a class="ig" href="https://www.instagram.com/${esc(a.instagram)}/" target="_blank" rel="noopener">@${esc(a.instagram)}</a><br>`:''}<span class="more" data-i="mo">Ver sus trabajos →</span></div>
   </article>`).join('');
   document.getElementById('filters').insertAdjacentHTML('beforeend',ARTS.map(a=>`<button data-f="${esc(a.id)}">${esc(a.nombre)} · ${(a.trabajos||[]).length}</button>`).join(''));
@@ -552,18 +568,24 @@ document.querySelectorAll('.artist').forEach(c=>c.addEventListener('click',e=>{ 
 // lightbox
 const lb=document.getElementById('lb'), lbi=lb.querySelector('img'), lbc=lb.querySelector('.cap'); let idx=0;
 const vis=()=>items.map((it,k)=>k).filter(k=>cur==='all'||items[k].a===cur);
-let fIdx=-1;
+let fIdx=-1, fLista=[];
 function openLb(k){ fIdx=-1; idx=k; lbi.src=items[k].src; lbc.textContent=NAMES[items[k].a]; lb.classList.add('on'); }
-function step(d){ if(fIdx>=0){ fIdx=(fIdx+d+FL.length)%FL.length; lbi.src=FL[fIdx]; return; } const v=vis(); let p=v.indexOf(idx)+d; p=(p+v.length)%v.length; openLb(v[p]); }
+function step(d){ if(fIdx>=0){ fIdx=(fIdx+d+fLista.length)%fLista.length; lbi.src=fLista[fIdx]; return; } const v=vis(); let p=v.indexOf(idx)+d; p=(p+v.length)%v.length; openLb(v[p]); }
 lb.querySelector('.x').onclick=()=>lb.classList.remove('on');
 lb.querySelector('.p').onclick=e=>{e.stopPropagation();step(-1)}; lb.querySelector('.n').onclick=e=>{e.stopPropagation();step(1)};
 lb.onclick=e=>{ if(e.target===lb) lb.classList.remove('on'); };
 document.addEventListener('keydown',e=>{ if(!lb.classList.contains('on')) return; if(e.key==='Escape') lb.classList.remove('on'); if(e.key==='ArrowRight') step(1); if(e.key==='ArrowLeft') step(-1); });
+// fotos del estudio (se editan desde el panel)
+const SF=(DATA.estudio||[]).filter(Boolean);
+if(SF.length){ const g=document.getElementById('sgrid');
+  g.innerHTML=SF.map((src,k)=>`<img src="${String(src).replace(/"/g,'&quot;')}" data-sf="${k}" alt="Fine Line Tattoo Gallery" loading="lazy">`).join('');
+  g.querySelectorAll('img').forEach(im=>im.onclick=()=>{ fLista=SF; fIdx=+im.dataset.sf; lbi.src=SF[fIdx]; lbc.textContent=''; lb.classList.add('on'); });
+} else document.getElementById('sgrid').remove();
 // flash disponibles (se editan desde el panel)
 const FL=(DATA.flash||[]).filter(Boolean);
 if(FL.length){ const g=document.getElementById('fgrid');
   g.innerHTML=FL.map((src,k)=>`<img src="${String(src).replace(/"/g,'&quot;')}" data-fl="${k}" alt="Diseño flash disponible" loading="lazy">`).join('');
-  g.querySelectorAll('img').forEach(im=>im.onclick=()=>{ fIdx=+im.dataset.fl; lbi.src=FL[fIdx]; lbc.textContent='Flash'; lb.classList.add('on'); });
+  g.querySelectorAll('img').forEach(im=>im.onclick=()=>{ fLista=FL; fIdx=+im.dataset.fl; lbi.src=FL[fIdx]; lbc.textContent='Flash'; lb.classList.add('on'); });
 } else document.getElementById('flashBox').remove();
 // marquee
 const words=(DATA.cinta&&DATA.cinta.es&&DATA.cinta.es.length)?{es:DATA.cinta.es,en:(DATA.cinta.en&&DATA.cinta.en.length)?DATA.cinta.en:DATA.cinta.es}:{es:['Fine line','Micro realismo','Botánico','Realismo','Lettering','Tinta roja','Walk-ins','Flash'],en:['Fine line','Micro realism','Botanical','Realism','Lettering','Red ink','Walk-ins','Flash']};
@@ -623,7 +645,7 @@ document.getElementById('form').addEventListener('submit',e=>{
 });
 
 // ---------- i18n ----------
-const EN={n1:'Artists',n2:'Work',n3:'Walk-ins',n4:'Aftercare',n5:'Contact',navcta:'Book',
+const EN={n0:'Studio',n1:'Artists',st0:'The studio',st1:'Get to know <em>our studio</em>',st2:'A calm space in Valencia where every tattoo is designed with you. Before we start we talk through your idea, draw it to fit you and work with single-use materials and the highest hygiene standards.',n2:'Work',n3:'Walk-ins',n4:'Aftercare',n5:'Contact',navcta:'Book',
 h0:'Tattoo Gallery · Valencia',h2:'and much more',h3:'Fine line, botanical, micro realism and realism tattoos in Valencia. Tell us your idea in one minute and we\'ll reply on WhatsApp.',h4:'Tell us your idea',h5:'See our work',
 b1:'Instagram followers',b2:'resident artists',b3:'no appointment, if there\'s a slot',rt:'635 Google reviews',mo:'See their work →',fl:'Book now',
 a0:'The team',a1:'Our artists, <em>each with their own style</em>',a2:'Every artist has their own signature. Choose who you want to get tattooed by, or let us advise you: we\'ll match you with whoever best fits your idea.',

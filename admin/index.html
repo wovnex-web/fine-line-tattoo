@@ -97,6 +97,9 @@ details.card summary{cursor:pointer;font-weight:600}
     </section>
     <section id="tCon" class="hide"><div class="card" id="horarioCard"></div><div class="card" id="contacto"></div></section>
     <section id="tFot" class="hide">
+      <div class="card"><h2>Fotos del estudio</h2><p class="hint" style="margin:0">Las fotos del apartado «Conoce nuestro estudio»: el local, el equipo trabajando… El texto se cambia en Textos → El estudio.</p>
+        <div class="fotos" id="estudioLista"></div>
+        <div class="row"><label class="btn light small upload">+ Subir fotos<input type="file" id="fEstudio" accept="image/jpeg,image/png,image/webp" multiple hidden></label></div></div>
       <div class="card"><h2>Flash disponibles</h2><p class="hint" style="margin:0">Los diseños que salen en la sección de walk-ins. Sube los que tengas y bórralos con ✕ cuando se tatúen. Si no hay ninguno, el apartado no sale en la web.</p>
         <div class="fotos" id="flashLista"></div>
         <div class="row"><label class="btn light small upload">+ Subir diseños<input type="file" id="fFlash" accept="image/jpeg,image/png,image/webp" multiple hidden></label></div></div>
@@ -131,10 +134,13 @@ async function abrir(){ $('vLogin').classList.add('hide'); $('vEditor').classLis
 function campo(i,k,l,ph=''){ return `<div><label>${l}</label><input data-i="${i}" data-k="${k}" value="${esc(D.artistas[i][k])}" placeholder="${esc(ph)}"></div>`; }
 function pintar(){
   $('lista').innerHTML=D.artistas.map((a,i)=>{ const portada=a.portada||(a.trabajos||[])[0]||'';
-    return `<div class="art"><div class="head" data-open="${i}">${portada?`<img src="/${esc(portada)}" alt="">`:'<img alt="">'}<div class="t"><b>${esc(a.nombre)||'Artista sin nombre'}</b><small>${esc(a.estilo)} · ${(a.trabajos||[]).length} trabajos</small></div><span>${abierto===i?'▲':'▼'}</span></div>
+    return `<div class="art"><div class="head" data-open="${i}">${(a.foto||portada)?`<img src="/${esc(a.foto||portada)}" alt="">`:'<img alt="">'}<div class="t"><b>${esc(a.nombre)||'Artista sin nombre'}</b><small>${esc(a.estilo)} · ${(a.trabajos||[]).length} trabajos</small></div><span>${abierto===i?'▲':'▼'}</span></div>
     ${abierto===i?`<div class="body">
       <div class="grid2">${campo(i,'nombre','Nombre')}${campo(i,'instagram','Instagram (sin @)')}</div>
       <div class="grid2">${campo(i,'estilo','Estilo')}${campo(i,'etiqueta','Etiqueta (opcional)','Ej.: Fundadora')}</div>
+      <div class="sec">Foto del artista</div><p class="hint" style="margin:0">Opcional. Si pones una foto suya, sale en su ficha. Si no, sale la portada de sus trabajos.</p>
+      <div class="row" style="align-items:center">${a.foto?`<img src="/${esc(a.foto)}" alt="" style="width:72px;height:90px;object-fit:cover;border-radius:10px">`:''}
+        <label class="btn light small upload">${a.foto?'Cambiar foto':'+ Subir foto'}<input type="file" id="fArtista" accept="image/jpeg,image/png,image/webp" hidden></label>${a.foto?'<button class="btn light small danger" id="bQuitarFotoArt">Quitar foto</button>':''}</div>
       <div class="sec">Trabajos</div><p class="hint" style="margin:0">La marcada como «Portada» es la foto de su ficha. Usa las flechas para ordenar.</p>
       <div class="fotos">${(a.trabajos||[]).map((f,j)=>`<div class="foto"><img src="/${esc(f)}" alt="" loading="lazy">${f===portada?'<span class="tag">Portada</span>':''}
         <div class="ctrls"><span><button data-mv="${j}" data-d="-1">←</button> <button data-mv="${j}" data-d="1">→</button></span><span>${f!==portada?`<button data-port="${j}">Portada</button> `:''}<button data-del="${j}">✕</button></span></div></div>`).join('')}</div>
@@ -153,6 +159,9 @@ function pintar(){
   document.querySelectorAll('[data-down]').forEach(b=>b.onclick=()=>{ if(mover(D.artistas,abierto,1)) abierto++; cambio(); pintar(); });
   document.querySelectorAll('[data-quitar]').forEach(b=>b.onclick=()=>{ if(!confirm(`¿Quitar a ${a.nombre||'este artista'} de la web?`)) return; D.artistas.splice(abierto,1); abierto=-1; cambio(); pintar(); });
   $('fFotos').onchange=subir;
+  $('fArtista').onchange=async e=>{ const f=e.target.files[0]; e.target.value=''; if(!f) return; estado('Subiendo foto…');
+    try{ const r=await api('foto',{method:'POST',body:JSON.stringify({nombre:(a.nombre||'artista')+'.jpg',base64:await reducir(f)})}); a.foto=r.ruta; cambio(); pintar(); estado('Foto subida. Pulsa «Guardar cambios» para que salga en la web.'); } catch(err){ estado(err.message,'err'); } };
+  if($('bQuitarFotoArt')) $('bQuitarFotoArt').onclick=()=>{ a.foto=''; cambio(); pintar(); };
 }
 
 // ---- pestañas ----
@@ -160,8 +169,9 @@ document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{ document.qu
 
 // ---- textos ----
 const GRUPOS=[
- ['Menú',{n1:'Menú: Artistas',n2:'Menú: Trabajos',n3:'Menú: Walk-ins',n4:'Menú: Cuidados',n5:'Menú: Contacto',navcta:'Botón de arriba',navcta2:'Botón del menú en móvil',fl:'Botón flotante'}],
+ ['Menú',{n0:'Menú: Estudio',n1:'Menú: Artistas',n2:'Menú: Trabajos',n3:'Menú: Walk-ins',n4:'Menú: Cuidados',n5:'Menú: Contacto',navcta:'Botón de arriba',navcta2:'Botón del menú en móvil',fl:'Botón flotante'}],
  ['Portada',{h0:'Texto pequeño de arriba',h2:'Título (al lado de «Fine line»)',h3:'Texto de presentación',h4:'Botón 1',h5:'Botón 2',b2:'Debajo del nº de artistas',b1:'Debajo de los seguidores',b3:'Debajo de «Walk-in»',rt:'Reseñas (debajo de la nota)'}],
+ ['El estudio',{st0:'Texto pequeño',st1:'Título',st2:'Texto'}],
  ['Artistas',{a0:'Texto pequeño',a1:'Título',a2:'Texto',mo:'Enlace de cada artista'}],
  ['Trabajos',{g0:'Texto pequeño',g1:'Título',f0:'Filtro «Todos»'}],
  ['Walk-ins',{w0:'Texto pequeño',w1:'Título',w2:'Texto',p1:'Punto 1: título',p1b:'Punto 1: texto',p2:'Punto 2: título',p2b:'Punto 2: texto',p3:'Punto 3: título',p3b:'Punto 3: texto',fx0:'Flash: título',fx1:'Flash: texto',w3:'Botón'}],
@@ -202,6 +212,18 @@ function pintarFotos(){
   const lista=v=>v.split('\n').map(x=>x.trim()).filter(Boolean);
   $('cintaEs').oninput=()=>{ D.cinta.es=lista($('cintaEs').value); cambio(); };
 }
+function galeria(clave,cont,vacio){
+  D[clave]=D[clave]||[];
+  $(cont).innerHTML=D[clave].map((f,j)=>`<div class="foto"><img src="/${esc(f)}" alt="" loading="lazy"><div class="ctrls"><span><button data-gmv="${j}" data-d="-1">←</button> <button data-gmv="${j}" data-d="1">→</button></span><button data-gdel="${j}">✕</button></div></div>`).join('')||`<p class="hint" style="margin:.6rem 0 0">${vacio}</p>`;
+  $(cont).querySelectorAll('[data-gmv]').forEach(b=>b.onclick=()=>{ mover(D[clave],+b.dataset.gmv,+b.dataset.d); cambio(); galeria(clave,cont,vacio); });
+  $(cont).querySelectorAll('[data-gdel]').forEach(b=>b.onclick=()=>{ D[clave].splice(+b.dataset.gdel,1); cambio(); galeria(clave,cont,vacio); });
+}
+const pintarEstudio=()=>galeria('estudio','estudioLista','Todavía no hay fotos. Si no hay ninguna, solo sale el texto.');
+$('fEstudio').onchange=async e=>{ const files=[...e.target.files]; e.target.value='';
+  for(const [n,f] of files.entries()){ estado(`Subiendo foto ${n+1} de ${files.length}…`);
+    try{ const r=await api('foto',{method:'POST',body:JSON.stringify({nombre:'estudio.jpg',base64:await reducir(f)})}); D.estudio.push(r.ruta); pintarEstudio(); }
+    catch(err){ estado(err.message,'err'); return; } }
+  cambio(); estado('Fotos subidas. Pulsa «Guardar cambios» para que salgan en la web.'); };
 function pintarFlash(){
   D.flash=D.flash||[];
   $('flashLista').innerHTML=D.flash.map((f,j)=>`<div class="foto"><img src="/${esc(f)}" alt="" loading="lazy"><div class="ctrls"><span><button data-fmv="${j}" data-d="-1">←</button> <button data-fmv="${j}" data-d="1">→</button></span><button data-fdel="${j}">✕</button></div></div>`).join('')||'<p class="hint" style="margin:.6rem 0 0">Todavía no hay diseños.</p>';
@@ -230,7 +252,7 @@ function pintarHorario(){
   $('bHorNueva').onclick=()=>{ D.horario.push({dias:'',dias_en:'',horas:'',horas_en:''}); cambio(); pintarHorario(); };
   document.querySelectorAll('[data-av]').forEach(t=>t.oninput=()=>{ D.aviso[t.dataset.av]=t.value.trim(); cambio(); });
 }
-function pintarResto(){ pintarTextos(); pintarContacto(); pintarHorario(); pintarFotos(); pintarFlash(); }
+function pintarResto(){ pintarTextos(); pintarContacto(); pintarHorario(); pintarFotos(); pintarEstudio(); pintarFlash(); }
 function mover(arr,i,d){ const j=i+d; if(j<0||j>=arr.length) return false; [arr[i],arr[j]]=[arr[j],arr[i]]; return true; }
 $('bNuevo').onclick=()=>{ D.artistas.push({nombre:'',etiqueta:'',etiqueta_en:'',estilo:'',estilo_en:'',instagram:'',portada:'',trabajos:[]}); abierto=D.artistas.length-1; cambio(); pintar(); document.querySelector('#lista .art:last-child input').focus(); };
 

@@ -38,6 +38,10 @@
     ]
   },
   "textos": {
+    "n0": {
+      "es": "Estudio",
+      "en": "Studio"
+    },
     "n1": {
       "es": "Artistas",
       "en": "Artists"
@@ -437,6 +441,18 @@
     "o4": {
       "es": "Horario",
       "en": "Opening hours"
+    },
+    "st0": {
+      "es": "El estudio",
+      "en": "The studio"
+    },
+    "st1": {
+      "es": "Conoce *nuestro estudio*",
+      "en": "Get to know *our studio*"
+    },
+    "st2": {
+      "es": "Un espacio tranquilo en Valencia donde cada tatuaje se diseña contigo. Antes de empezar hablamos de tu idea, la dibujamos a tu medida y trabajamos con material desechable y la máxima higiene.",
+      "en": "A calm space in Valencia where every tattoo is designed with you. Before we start we talk through your idea, draw it to fit you and work with single-use materials and the highest hygiene standards."
     }
   },
   "artistas": [
@@ -518,7 +534,9 @@
     }
   ],
   "flash": [
-    "img/art/flash-fallas.jpg"
+    "img/art/flash-fallas.jpg",
+    "img/art/studio-05.jpg",
+    "img/art/studio-06.jpg"
   ],
   "horario": [
     {
@@ -543,5 +561,9 @@
   "aviso": {
     "es": "",
     "en": ""
-  }
+  },
+  "estudio": [
+    "img/art/studio-01.jpg",
+    "img/art/estudio-artista.jpg"
+  ]
 }

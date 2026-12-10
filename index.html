@@ -195,6 +195,9 @@ header.solid{background:rgba(246,242,236,.92);backdrop-filter:blur(10px);border-
 .info div small{display:block;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:.3rem}
 .info div p,.info div a{font-family:"Cormorant Garamond",serif;font-size:1.45rem;text-decoration:none;line-height:1.25}
 .info div a:hover{color:var(--accent)}
+.hor{display:grid;grid-template-columns:auto auto;gap:.15rem 1.4rem;justify-content:start;font-family:"Cormorant Garamond",serif;font-size:1.3rem;line-height:1.3}
+.hor span:nth-child(odd){color:var(--soft)}
+.info .aviso{margin-top:.6rem;font-family:Inter,sans-serif;font-size:.88rem;background:#efe6d8;border-left:3px solid var(--accent);padding:.5rem .8rem;border-radius:4px;line-height:1.45}
 .map{border-radius:10px;overflow:hidden;border:1px solid var(--line);min-height:380px}
 .map iframe{width:100%;height:100%;min-height:380px;border:0;filter:grayscale(.85) contrast(.95)}
 
@@ -475,6 +478,7 @@ footer .credit a{color:var(--soft)}
     <div class="info reveal">
       <div><div class="eyebrow" data-i="o0">Visítanos</div><h2 style="margin-bottom:0" data-i="o1">Te esperamos <em>en Valencia</em></h2></div>
       <div><small data-i="o2">Dirección</small><a data-map href="https://www.google.com/maps/search/?api=1&query=Calle+Profesor+Higinio+Noja+4+46023+Valencia" target="_blank" rel="noopener"><span data-c="direccion">C/ Profesor Higinio Noja, 4</span><br><span data-c="cp">46023</span> <span data-c="ciudad">Valencia</span></a></div>
+      <div id="horBox"><small data-i="o4">Horario</small><div class="hor" id="hor"></div><p class="aviso" id="aviso" hidden></p></div>
       <div><small>WhatsApp</small><a data-wa href="https://api.whatsapp.com/send?phone=34611946237" target="_blank" rel="noopener"><span data-c="telefono">611 94 62 37</span></a></div>
       <div><small>Instagram</small><a data-ig href="https://www.instagram.com/finelinetattoogallery_/" target="_blank" rel="noopener">@<span data-c="instagram">finelinetattoogallery_</span></a></div>
       <div><a class="btn dark" href="#reserva" style="font-family:Inter;font-size:.86rem" data-i="o3">Cuéntanos tu idea</a></div>
@@ -503,6 +507,12 @@ const DATA=(()=>{ const x=new XMLHttpRequest(); x.open('GET','content/datos.json
 const ARTS=(()=>{
   const slug=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'artista';
   const usados={}; return (DATA.artistas||[]).map(a=>{ let id=slug(a.nombre); while(usados[id]) id+='-2'; usados[id]=1; return {...a,id}; }); })();
+// Horario y aviso (se editan desde el panel)
+function pintarHorario(l){ const H=(DATA.horario||[]).filter(h=>h.dias), e=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const box=document.getElementById('horBox'); if(!box) return; if(!H.length){ box.hidden=true; return; }
+  document.getElementById('hor').innerHTML=H.map(h=>`<span>${e(l==='en'&&h.dias_en?h.dias_en:h.dias)}</span><span>${e(l==='en'&&h.horas_en?h.horas_en:h.horas)}</span>`).join('');
+  const av=DATA.aviso||{}, t=l==='en'&&av.en?av.en:av.es, p=document.getElementById('aviso'); p.hidden=!t; p.textContent=t||''; }
+pintarHorario('es');
 // Datos del negocio y fotos de la web (también se editan desde el panel)
 (()=>{
   const N=DATA.negocio||{}, F=DATA.fotos||{};
@@ -630,7 +640,7 @@ sb:'Send via WhatsApp',sbn:'📸 Then attach your reference photos in the chat.'
 c0:'Healing',c1:'Tattoo <em>aftercare</em>',c2:'Fine line needs care to heal clean and crisp. These are the basics; we\'ll explain everything at the studio.',
 k1:'Wash gently',k1b:'Lukewarm water and mild soap, two or three times a day. Pat dry, don\'t rub.',k2:'Moisturise lightly',k2b:'A thin layer of healing cream. Let the skin breathe.',k3:'No sun or water',k3b:'Avoid beach, pool and direct sun for the first weeks.',k4:'Don\'t scratch',k4b:'It will itch while peeling. Let it heal on its own; message us if in doubt.',
 v1:'What people say',v2:'A 5.0 average across 635 Google reviews. Thanks to everyone who has trusted us with their skin.',v3:'See reviews',
-navcta2:'Book now',o0:'Visit us',o1:'See you <em>in Valencia</em>',o2:'Address',o3:'Tell us your idea',credit:'Sample website designed by'};
+navcta2:'Book now',o0:'Visit us',o1:'See you <em>in Valencia</em>',o2:'Address',o3:'Tell us your idea',o4:'Opening hours',credit:'Sample website designed by'};
 const ES={}; document.querySelectorAll('[data-i]').forEach(e=>ES[e.dataset.i]=e.innerHTML);
 // Textos editados desde el panel: *palabra* = cursiva de color, **palabra** = negrita
 const fmtT=t=>escT(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/\n/g,'<br>');
@@ -641,7 +651,7 @@ function setLang(l){ LANG=l; document.documentElement.lang=l;
   document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=PH[l][e.dataset.ph]);
   document.querySelectorAll('[data-es]').forEach(e=>e.textContent=l==='en'?e.dataset.en:e.dataset.es);
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
-  mq(l); build(); }
+  mq(l); pintarHorario(l); build(); }
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 mq('es'); build();
 </script>

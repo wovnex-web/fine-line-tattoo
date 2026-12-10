@@ -95,7 +95,7 @@ details.card summary{cursor:pointer;font-weight:600}
       <p class="hint">Todos los textos de la web, en español y en inglés. Truco: lo que pongas entre *asteriscos* sale en cursiva de color, y entre **dos asteriscos** en negrita.</p>
       <div id="textos"></div>
     </section>
-    <section id="tCon" class="hide"><div class="card" id="contacto"></div></section>
+    <section id="tCon" class="hide"><div class="card" id="horarioCard"></div><div class="card" id="contacto"></div></section>
     <section id="tFot" class="hide">
       <div class="card"><h2>Flash disponibles</h2><p class="hint" style="margin:0">Los diseños que salen en la sección de walk-ins. Sube los que tengas y bórralos con ✕ cuando se tatúen. Si no hay ninguno, el apartado no sale en la web.</p>
         <div class="fotos" id="flashLista"></div>
@@ -168,7 +168,7 @@ const GRUPOS=[
  ['Walk-ins',{w0:'Texto pequeño',w1:'Título',w2:'Texto',p1:'Punto 1: título',p1b:'Punto 1: texto',p2:'Punto 2: título',p2b:'Punto 2: texto',p3:'Punto 3: título',p3b:'Punto 3: texto',fx0:'Flash: título',fx1:'Flash: texto',w3:'Botón'}],
  ['Cuidados',{c0:'Texto pequeño',c1:'Título',c2:'Texto',k1:'Consejo 1: título',k1b:'Consejo 1: texto',k2:'Consejo 2: título',k2b:'Consejo 2: texto',k3:'Consejo 3: título',k3b:'Consejo 3: texto',k4:'Consejo 4: título',k4b:'Consejo 4: texto'}],
  ['Reseñas',{v1:'Título',v2:'Texto',v3:'Botón'}],
- ['Contacto',{o0:'Texto pequeño',o1:'Título',o2:'«Dirección»',o3:'Botón'}],
+ ['Contacto',{o0:'Texto pequeño',o1:'Título',o2:'«Dirección»',o4:'«Horario»',o3:'Botón'}],
  ['Formulario de reserva',{r0:'Texto pequeño',rq1:'Título',rq2:'Texto',l1:'Pregunta 1',e1:'Aviso si falta el nombre',l2:'Pregunta 2',e2:'Aviso si falta la idea',l3:'Pregunta 3',l4:'Pregunta 4',l5:'Pregunta 5',l6:'Pregunta 6',opt:'«opcional» (5)',opt2:'«opcional» (6)',aa0:'Opción «Me da igual»',w_1:'Cuándo: opción 1',w_2:'Cuándo: opción 2',w_3:'Cuándo: opción 3',sb:'Botón de enviar',sbn:'Nota debajo del botón',hint:'Texto del móvil de ejemplo',ref:'Ayuda del tamaño'}],
  ['Tamaños y zonas del formulario',{s1:'3 cm',s2:'5 cm',s3:'7 cm',s4:'10 cm',s5:'15 cm',s6:'20 cm',s7:'25 cm',s8:'30 cm',s9:'40 cm',s10:'50+ cm',s11:'«No lo sé»',s11b:'Debajo de «No lo sé»',z1:'Zona 1',z2:'Zona 2',z3:'Zona 3',z4:'Zona 4',z5:'Zona 5',z6:'Zona 6',z7:'Zona 7',z8:'Zona 8',z9:'Zona 9',z10:'Zona 10',z11:'Zona 11',z12:'Zona 12'}]];
 function pintarTextos(){
@@ -215,7 +215,25 @@ $('fFlash').onchange=async e=>{ const files=[...e.target.files]; e.target.value=
     try{ const r=await api('foto',{method:'POST',body:JSON.stringify({nombre:'flash.jpg',base64:await reducir(f)})}); D.flash.push(r.ruta); pintarFlash(); }
     catch(err){ estado(err.message,'err'); return; } }
   cambio(); estado('Diseños subidos. Pulsa «Guardar cambios» para que salgan en la web.'); };
-function pintarResto(){ pintarTextos(); pintarContacto(); pintarFotos(); pintarFlash(); }
+function pintarHorario(){
+  D.horario=D.horario||[]; D.aviso=D.aviso||{es:'',en:''};
+  const fila=(h,i)=>`<div style="border-top:1px solid var(--line);margin-top:.9rem;padding-top:.3rem"><div class="grid2">
+      <div><label>Días</label><input data-hi="${i}" data-hk="dias" value="${esc(h.dias)}" placeholder="Lunes a viernes"></div>
+      <div><label>Horas</label><input data-hi="${i}" data-hk="horas" value="${esc(h.horas)}" placeholder="11:00 – 20:00 / Cerrado"></div>
+      <div><label>Días en inglés (opcional)</label><input data-hi="${i}" data-hk="dias_en" value="${esc(h.dias_en)}" placeholder="Monday to Friday"></div>
+      <div><label>Horas en inglés (opcional)</label><input data-hi="${i}" data-hk="horas_en" value="${esc(h.horas_en)}" placeholder="Closed"></div></div>
+      <div class="row" style="margin-top:.5rem"><button class="btn light small" data-hmv="${i}" data-d="-1">↑</button><button class="btn light small" data-hmv="${i}" data-d="1">↓</button><button class="btn light small danger" data-hdel="${i}">Quitar fila</button></div></div>`;
+  $('horarioCard').innerHTML=`<h2>Horario</h2><p class="hint" style="margin:0">Sale en la sección de contacto. Si no hay ninguna fila, no se muestra.</p>${D.horario.map(fila).join('')}
+    <div class="row"><button class="btn light small" id="bHorNueva">+ Añadir fila</button></div>
+    <div class="sec">Aviso (festivos, cierres, cambios)</div><p class="hint" style="margin:0">Opcional. Sale destacado debajo del horario. Déjalo vacío para quitarlo.</p>
+    <div class="tx2"><div><small>Español</small><textarea data-av="es" rows="2" placeholder="Ej.: El 24 y 25 de diciembre cerramos">${esc(D.aviso.es)}</textarea></div><div><small>Inglés</small><textarea data-av="en" rows="2" placeholder="E.g. Closed on 24 and 25 December">${esc(D.aviso.en)}</textarea></div></div>`;
+  document.querySelectorAll('[data-hk]').forEach(i=>i.oninput=()=>{ D.horario[+i.dataset.hi][i.dataset.hk]=i.value; cambio(); });
+  document.querySelectorAll('[data-hmv]').forEach(b=>b.onclick=()=>{ mover(D.horario,+b.dataset.hmv,+b.dataset.d); cambio(); pintarHorario(); });
+  document.querySelectorAll('[data-hdel]').forEach(b=>b.onclick=()=>{ D.horario.splice(+b.dataset.hdel,1); cambio(); pintarHorario(); });
+  $('bHorNueva').onclick=()=>{ D.horario.push({dias:'',dias_en:'',horas:'',horas_en:''}); cambio(); pintarHorario(); };
+  document.querySelectorAll('[data-av]').forEach(t=>t.oninput=()=>{ D.aviso[t.dataset.av]=t.value.trim(); cambio(); });
+}
+function pintarResto(){ pintarTextos(); pintarContacto(); pintarHorario(); pintarFotos(); pintarFlash(); }
 function mover(arr,i,d){ const j=i+d; if(j<0||j>=arr.length) return false; [arr[i],arr[j]]=[arr[j],arr[i]]; return true; }
 $('bNuevo').onclick=()=>{ D.artistas.push({nombre:'',etiqueta:'',etiqueta_en:'',estilo:'',estilo_en:'',instagram:'',portada:'',trabajos:[]}); abierto=D.artistas.length-1; cambio(); pintar(); document.querySelector('#lista .art:last-child input').focus(); };
 

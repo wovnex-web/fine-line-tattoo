@@ -433,6 +433,10 @@
     "fx1": {
       "es": "Diseños listos para tatuar. Cuando se tatúa uno, desaparece: no se repite.",
       "en": "Ready-to-tattoo designs. Once one is tattooed, it's gone: never repeated."
+    },
+    "o4": {
+      "es": "Horario",
+      "en": "Opening hours"
     }
   },
   "artistas": [
@@ -515,5 +519,29 @@
   ],
   "flash": [
     "img/art/flash-fallas.jpg"
-  ]
+  ],
+  "horario": [
+    {
+      "dias": "Lunes a viernes",
+      "dias_en": "Monday to Friday",
+      "horas": "11:00 – 20:00",
+      "horas_en": ""
+    },
+    {
+      "dias": "Sábado",
+      "dias_en": "Saturday",
+      "horas": "11:00 – 14:00",
+      "horas_en": ""
+    },
+    {
+      "dias": "Domingo",
+      "dias_en": "Sunday",
+      "horas": "Cerrado",
+      "horas_en": "Closed"
+    }
+  ],
+  "aviso": {
+    "es": "",
+    "en": ""
+  }
 }

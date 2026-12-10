@@ -85,7 +85,7 @@ details.card summary{cursor:pointer;font-weight:600}
 <div class="hide" id="vEditor">
   <div class="top"><div class="in"><span class="logo">Fine Line</span><a href="/" target="_blank">Ver la web ↗</a><button class="btn light small" id="bSalir">Salir</button></div></div>
   <main>
-    <div class="tabs" id="tabs"><button data-t="tArt" class="on">Artistas y trabajos</button><button data-t="tTxt">Textos</button><button data-t="tCon">Contacto</button><button data-t="tFot">Fotos y flash</button><button data-t="tReg">Tarjetas regalo</button><button data-t="tFaq">Preguntas</button></div>
+    <div class="tabs" id="tabs"><button data-t="tArt" class="on">Artistas y trabajos</button><button data-t="tTxt">Textos</button><button data-t="tCon">Contacto</button><button data-t="tFot">Fotos y flash</button><button data-t="tReg">Tarjetas regalo</button><button data-t="tFaq">Preguntas</button><button data-t="tPro">Promoción</button></div>
     <section id="tArt">
       <p class="hint">Pulsa en un artista para editarlo. Cuando termines, pulsa «Guardar cambios» abajo.</p>
       <div id="lista"></div>
@@ -96,6 +96,7 @@ details.card summary{cursor:pointer;font-weight:600}
       <div id="textos"></div>
     </section>
     <section id="tCon" class="hide"><div class="card" id="horarioCard"></div><div class="card" id="contacto"></div></section>
+    <section id="tPro" class="hide"><div class="card" id="promoCard"></div></section>
     <section id="tFaq" class="hide"><div class="card" id="faqCard"></div></section>
     <section id="tReg" class="hide"><div class="card" id="regaloCard"></div></section>
     <section id="tFot" class="hide">
@@ -167,11 +168,11 @@ function pintar(){
 }
 
 // ---- pestañas ----
-document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b)); ['tArt','tTxt','tCon','tFot','tReg','tFaq'].forEach(id=>$(id).classList.toggle('hide',id!==b.dataset.t)); scrollTo(0,0); });
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b)); ['tArt','tTxt','tCon','tFot','tReg','tFaq','tPro'].forEach(id=>$(id).classList.toggle('hide',id!==b.dataset.t)); scrollTo(0,0); });
 
 // ---- textos ----
 const GRUPOS=[
- ['Menú',{n0:'Menú: Estudio',n1:'Menú: Artistas',n2:'Menú: Trabajos',n3:'Menú: Walk-ins',n4:'Menú: Cuidados',n5:'Menú: Contacto',navcta:'Botón de arriba',navcta2:'Botón del menú en móvil',fl:'Botón flotante'}],
+ ['Menú',{n0:'Menú: Estudio',n6:'Menú: Regalos',n7:'Menú: Preguntas',n1:'Menú: Artistas',n2:'Menú: Trabajos',n3:'Menú: Walk-ins',n4:'Menú: Cuidados',n5:'Menú: Contacto',navcta:'Botón de arriba',navcta2:'Botón del menú en móvil',fl:'Botón flotante'}],
  ['Portada',{h0:'Texto pequeño de arriba',h2:'Título (al lado de «Fine line»)',h3:'Texto de presentación',h4:'Botón 1',h5:'Botón 2',b2:'Debajo del nº de artistas',b1:'Debajo de los seguidores',b3:'Debajo de «Walk-in»',rt:'Reseñas (debajo de la nota)'}],
  ['El estudio',{st0:'Texto pequeño',st1:'Título',st2:'Texto'}],
  ['Artistas',{a0:'Texto pequeño',a1:'Título',a2:'Texto',mo:'Enlace de cada artista'}],
@@ -288,7 +289,18 @@ function pintarFaq(){
   document.querySelectorAll('[data-qdel]').forEach(b=>b.onclick=()=>{ D.faq.splice(+b.dataset.qdel,1); cambio(); pintarFaq(); });
   $('bFaqNueva').onclick=()=>{ D.faq.push({p:'',r:''}); cambio(); pintarFaq(); document.querySelector('#faqCard [data-qi="'+(D.faq.length-1)+'"]').focus(); };
 }
-function pintarResto(){ pintarTextos(); pintarContacto(); pintarHorario(); pintarFotos(); pintarEstudio(); pintarFlash(); pintarRegalo(); pintarFaq(); }
+function pintarPromo(){
+  D.promo=D.promo||{titulo:'',texto:'',boton:''};
+  const P=D.promo;
+  $('promoCard').innerHTML=`<h2>Promoción</h2><p class="hint" style="margin:0">Una ventana que aparece al entrar en la web, con un botón para pedir cita. Solo sale si hay algo escrito en el título: para quitarla, pulsa «Quitar promoción» y guarda. Cada visitante la ve una vez; si cambias el texto, la vuelven a ver.</p>
+    <label>Título (sale grande)</label><input data-pk="titulo" value="${esc(P.titulo)}" placeholder="30% de descuento en flash">
+    <label>Texto (opcional)</label><textarea data-pk="texto" rows="2" placeholder="Solo hasta el 31 de enero. ¡Escríbenos!">${esc(P.texto)}</textarea>
+    <label>Texto del botón</label><input data-pk="boton" value="${esc(P.boton)}" placeholder="Pedir cita">
+    <div class="row"><button class="btn light small danger" id="bPromoQuitar">Quitar promoción</button></div>`;
+  document.querySelectorAll('[data-pk]').forEach(i=>i.oninput=()=>{ P[i.dataset.pk]=i.value; cambio(); });
+  $('bPromoQuitar').onclick=()=>{ D.promo={titulo:'',texto:'',boton:''}; cambio(); pintarPromo(); };
+}
+function pintarResto(){ pintarTextos(); pintarContacto(); pintarHorario(); pintarFotos(); pintarEstudio(); pintarFlash(); pintarRegalo(); pintarFaq(); pintarPromo(); }
 function mover(arr,i,d){ const j=i+d; if(j<0||j>=arr.length) return false; [arr[i],arr[j]]=[arr[j],arr[i]]; return true; }
 $('bNuevo').onclick=()=>{ D.artistas.push({nombre:'',etiqueta:'',etiqueta_en:'',estilo:'',estilo_en:'',instagram:'',portada:'',trabajos:[]}); abierto=D.artistas.length-1; cambio(); pintar(); document.querySelector('#lista .art:last-child input').focus(); };
 

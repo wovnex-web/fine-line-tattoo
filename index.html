@@ -42,9 +42,11 @@ header.solid{background:rgba(246,242,236,.92);backdrop-filter:blur(10px);border-
 .logo{display:flex;flex-direction:column;line-height:.8;text-decoration:none}
 .logo .script{font-size:2.2rem}
 .logo small{font-size:.55rem;letter-spacing:.34em;color:var(--soft);margin-top:.15rem;padding-left:.2rem}
-.links{display:flex;gap:1.6rem;align-items:center}
+.links{display:flex;gap:1.25rem;align-items:center}
 .links a{text-decoration:none;font-size:.82rem;letter-spacing:.06em;color:var(--soft)}
 .links a:hover{color:var(--ink)}
+.links a{white-space:nowrap}
+@media(max-width:1240px){.links{gap:.8rem}.links a{font-size:.74rem;letter-spacing:.02em}}
 .right{display:flex;gap:.8rem;align-items:center}
 .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;font-size:.7rem;font-weight:600}
 .lang button{background:none;border:0;color:var(--muted);padding:.35rem .65rem;cursor:pointer;font:inherit}
@@ -239,6 +241,17 @@ footer .script{font-size:3.4rem;line-height:1}
 footer p{color:var(--muted);font-size:.8rem;margin-top:.6rem}
 footer .credit a{color:var(--soft)}
 
+.promo{position:fixed;inset:0;z-index:110;display:flex;align-items:center;justify-content:center;padding:1.2rem;background:rgba(20,18,16,.55);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:.35s}
+.promo.on{opacity:1;pointer-events:auto}
+.promo .bx{position:relative;max-width:420px;width:100%;background:linear-gradient(135deg,#1f1b17,#3a3029);color:#f3ece2;border-radius:14px;padding:2.6rem 2rem 2rem;text-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);transform:translateY(14px) scale(.97);transition:.35s}
+.promo.on .bx{transform:none}
+.promo .lg{font-family:Allura,cursive;font-size:2rem;line-height:1;opacity:.85}
+.promo h3{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(1.9rem,6vw,2.5rem);line-height:1.05;margin:1rem 0 .7rem;color:#d8bf9b;text-transform:none}
+.promo p{margin:0 0 1.6rem;color:#d9d0c4;line-height:1.6;font-size:.95rem}
+.promo .btn{background:#f3ece2;color:#1f1b17;border-color:#f3ece2}
+.promo .btn:hover{background:#d8bf9b;border-color:#d8bf9b}
+.promo .x{position:absolute;top:.5rem;right:.7rem;background:none;border:0;color:#f3ece2;font-size:1.8rem;cursor:pointer;padding:.3rem .6rem;line-height:1;opacity:.7}
+.promo .x:hover{opacity:1}
 .float{position:fixed;right:1.1rem;bottom:1.1rem;z-index:60;display:flex;align-items:center;gap:.5rem;padding:.8rem 1.2rem .8rem 1rem;border-radius:999px;background:var(--wa);color:#fff;font-size:.85rem;font-weight:500;box-shadow:0 12px 30px -10px rgba(0,0,0,.4);text-decoration:none;transition:.3s}
 .float svg{width:22px;height:22px;fill:#fff}
 .float.hide{opacity:0;pointer-events:none;transform:translateY(10px)}
@@ -303,8 +316,10 @@ footer .credit a{color:var(--soft)}
       <a data-n="02" href="#artistas" data-i="n1">Artistas</a>
       <a data-n="03" href="#trabajos" data-i="n2">Trabajos</a>
       <a data-n="04" href="#walkin" data-i="n3">Walk-ins</a>
-      <a data-n="05" href="#cuidados" data-i="n4">Cuidados</a>
-      <a data-n="06" href="#contacto" data-i="n5">Contacto</a>
+      <a data-n="05" href="#regalo" data-i="n6">Regalos</a>
+      <a data-n="06" href="#cuidados" data-i="n4">Cuidados</a>
+      <a data-n="07" href="#faq" data-i="n7">Preguntas</a>
+      <a data-n="08" href="#contacto" data-i="n5">Contacto</a>
       <div class="mob">
         <a class="btn dark" href="#reserva" data-i="navcta2">Pedir cita</a>
         <p><span data-c="direccion">C/ Profesor Higinio Noja, 4</span> · <span data-c="ciudad">Valencia</span><br><a data-ig href="https://www.instagram.com/finelinetattoogallery_/" target="_blank" rel="noopener">@<span data-c="instagram">finelinetattoogallery_</span></a> · <a data-wa href="https://api.whatsapp.com/send?phone=34611946237" target="_blank" rel="noopener"><span data-c="telefono">611 94 62 37</span></a></p>
@@ -571,6 +586,7 @@ footer .credit a{color:var(--soft)}
 
 <a class="float" id="float" href="#reserva"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span data-i="fl">Pedir cita</span></a>
 
+<div class="promo" id="promo" role="dialog" aria-modal="true" aria-labelledby="promoT"><div class="bx"><button class="x" aria-label="Cerrar">×</button><div class="lg">Fine Line</div><h3 id="promoT"></h3><p id="promoP"></p><a class="btn" id="promoB" href="#reserva"></a></div></div>
 <div class="lb" id="lb"><button class="x" aria-label="Cerrar">×</button><button class="p" aria-label="Anterior">‹</button><img alt=""><button class="n" aria-label="Siguiente">›</button><div class="cap"></div></div>
 
 <script>
@@ -669,7 +685,25 @@ function pintarFaq(){
 }
 if(!FQ.length) document.getElementById('faq').remove(); else pintarFaq();
 
+// ---------- ventana de promoción (solo si hay texto en el panel) ----------
+const PR=DATA.promo||{};
+function pintarPromo(){ const en=LANG==='en';
+  document.getElementById('promoT').textContent=(en&&PR.titulo_en)||PR.titulo||'';
+  const t=(en&&PR.texto_en)||PR.texto||''; const pp=document.getElementById('promoP'); pp.textContent=t; pp.hidden=!t;
+  document.getElementById('promoB').textContent=(en&&PR.boton_en)||PR.boton||(en?'Book now':'Pedir cita'); }
+if(PR.titulo&&String(PR.titulo).trim()){
+  const pm=document.getElementById('promo'), clave='promo:'+PR.titulo+'|'+(PR.texto||'');
+  const cerrar=()=>{ pm.classList.remove('on'); try{ sessionStorage.setItem('promoVista',clave); }catch{} };
+  pintarPromo();
+  pm.querySelector('.x').onclick=cerrar; pm.onclick=e=>{ if(e.target===pm) cerrar(); };
+  document.getElementById('promoB').addEventListener('click',cerrar);
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&pm.classList.contains('on')) cerrar(); });
+  let visto=false; try{ visto=sessionStorage.getItem('promoVista')===clave; }catch{}
+  if(!visto) setTimeout(()=>pm.classList.add('on'),1500);
+} else document.getElementById('promo').remove();
+
 // ---------- tarjetas regalo -> WhatsApp ----------
+setTimeout(()=>{ let k=0; document.querySelectorAll('#links > a[href^="#"]').forEach(a=>{ if(!document.querySelector(a.getAttribute('href'))) a.remove(); else a.dataset.n=String(++k).padStart(2,'0'); }); });
 const TJ=(DATA.tarjetas||[]).filter(t=>t&&(t.nombre||t.precio));
 let gSel=null;
 function pintarTarjetas(){
@@ -736,7 +770,7 @@ document.getElementById('form').addEventListener('submit',e=>{
 });
 
 // ---------- i18n ----------
-const EN={n0:'Studio',n1:'Artists',st0:'The studio',st1:'Get to know <em>our studio</em>',st2:'A calm space in Valencia where every tattoo is designed with you. Before we start we talk through your idea, draw it to fit you and work with single-use materials and the highest hygiene standards.',n2:'Work',n3:'Walk-ins',n4:'Aftercare',n5:'Contact',navcta:'Book',
+const EN={n6:'Gift cards',n7:'FAQ',n0:'Studio',n1:'Artists',st0:'The studio',st1:'Get to know <em>our studio</em>',st2:'A calm space in Valencia where every tattoo is designed with you. Before we start we talk through your idea, draw it to fit you and work with single-use materials and the highest hygiene standards.',n2:'Work',n3:'Walk-ins',n4:'Aftercare',n5:'Contact',navcta:'Book',
 h0:'Tattoo Gallery · Valencia',h2:'and much more',h3:'Fine line, botanical, micro realism and realism tattoos in Valencia. Tell us your idea in one minute and we\'ll reply on WhatsApp.',h4:'Tell us your idea',h5:'See our work',
 b1:'Instagram followers',b2:'resident artists',b3:'no appointment, if there\'s a slot',rt:'635 Google reviews',mo:'See their work →',fl:'Book now',
 a0:'The team',a1:'Our artists, <em>each with their own style</em>',a2:'Every artist has their own signature. Choose who you want to get tattooed by, or let us advise you: we\'ll match you with whoever best fits your idea.',
@@ -759,7 +793,7 @@ const ES={}; document.querySelectorAll('[data-i]').forEach(e=>ES[e.dataset.i]=e.
 const fmtT=t=>escT(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/\n/g,'<br>');
 for(const k in (DATA.textos||{})){ const v=DATA.textos[k]; if(!v||!v.es) continue; ES[k]=fmtT(v.es); EN[k]=fmtT(v.en||v.es); document.querySelectorAll(`[data-i="${k}"]`).forEach(e=>e.innerHTML=ES[k]); }
 const PH={es:{gph1:'Tu nombre',ph1:'Tu nombre',ph2:'Ej.: una rama de olivo fine line con el nombre de mi abuela…'},en:{gph1:'Your name',ph1:'Your name',ph2:'E.g. a fine line olive branch with my grandma\'s name…'}};
-function setLang(l){ LANG=l; document.documentElement.lang=l; pintarTarjetas(); pintarFaq();
+function setLang(l){ LANG=l; document.documentElement.lang=l; pintarTarjetas(); pintarFaq(); if(document.getElementById('promo')) pintarPromo();
   document.querySelectorAll('[data-i]').forEach(e=>{ const v=l==='en'?EN[e.dataset.i]:ES[e.dataset.i]; if(v!==undefined) e.innerHTML=v; });
   document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=PH[l][e.dataset.ph]);
   document.querySelectorAll('[data-es]').forEach(e=>e.textContent=l==='en'?e.dataset.en:e.dataset.es);

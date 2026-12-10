@@ -62,6 +62,14 @@
       "es": "Contacto",
       "en": "Contact"
     },
+    "n6": {
+      "es": "Regalos",
+      "en": "Gift cards"
+    },
+    "n7": {
+      "es": "Preguntas",
+      "en": "FAQ"
+    },
     "navcta2": {
       "es": "Pedir cita",
       "en": "Book now"
@@ -670,5 +678,13 @@
       "p_en": "How do I look after my tattoo?",
       "r_en": "Check the [Aftercare](#cuidados) section, and we'll explain everything at the studio."
     }
-  ]
+  ],
+  "promo": {
+    "titulo": "DESCUENTO DE PRUEBA",
+    "titulo_en": "TEST DISCOUNT",
+    "texto": "30% de descuento en todo",
+    "texto_en": "30% off everything",
+    "boton": "Pedir cita",
+    "boton_en": "Book now"
+  }
 }

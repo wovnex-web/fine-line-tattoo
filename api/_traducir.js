@@ -59,6 +59,12 @@ async function traducir(datos, viejo) {
     pedir(h.dias, v.dias, h.dias_en, x => { h.dias_en = x; });
     pedir(h.horas, v.horas, h.horas_en, x => { h.horas_en = x; });
   });
+  if (datos.promo) {
+    const pv = viejo.promo || {}, P = datos.promo;
+    pedir(P.titulo, pv.titulo, P.titulo_en, x => { P.titulo_en = x; });
+    pedir(P.texto, pv.texto, P.texto_en, x => { P.texto_en = x; });
+    pedir(P.boton, pv.boton, P.boton_en, x => { P.boton_en = x; });
+  }
   const fqv = viejo.faq || [];
   (datos.faq || []).forEach((q, i) => {
     const v = fqv.find(x => x.p === q.p) || fqv[i] || {};

@@ -522,8 +522,8 @@
   ],
   "horario": [
     {
-      "dias": "Lunes a jueves",
-      "dias_en": "Monday to Thursday",
+      "dias": "Lunes a viernes",
+      "dias_en": "Monday to Friday",
       "horas": "11:00 – 20:00",
       "horas_en": "11:00 – 20:00"
     },
@@ -541,7 +541,7 @@
     }
   ],
   "aviso": {
-    "es": "",
-    "en": ""
+    "es": "Quiero decir que este dia cerraremos ya que es una fecha muy importante para nosotros",
+    "en": "I want to say that this day we will close since it is a very important date for us."
   }
 }
